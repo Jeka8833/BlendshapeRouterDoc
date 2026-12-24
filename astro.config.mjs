@@ -11,8 +11,8 @@ const group = (/** @type {string} */ label, /** @type {string} */ directory, tra
 });
 
 export default defineConfig({
-	// The public address. Set it as soon as it is known: the sitemap and the canonical links need it.
-	// site: 'https://example.com',
+	// The public address. The sitemap and the canonical links need it.
+	site: 'https://blendshaperouter.jeka8833.pp.ua',
 	integrations: [
 		starlight({
 			title: 'BlendshapeRouter',
