@@ -1,0 +1,74 @@
+---
+title: All settings
+description: Every option with its default value.
+sidebar:
+  order: 2
+---
+
+You do not have to set anything. Begin with the default settings and change only what you need, for example `VrchatOptions.defaults().with_refresh(500)`.
+
+The method is `with_` and the name of the setting, without `_ms` at the end. Times are in milliseconds. In Rust the default settings are `VrchatOptions::new()`, and times are a `Duration`.
+
+## For every connection
+
+`ConnectionConfig`
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `mode` | `Smooth` | [How the face is searched](/guides/smooth-movement/#three-modes) |
+| `gain` | 1.5 | [How quickly a value may move](/guides/smooth-movement/#fine-tuning) |
+| `drift` | 2.0 | Additional speed per second |
+| `disabled` | nothing | [Outputs that are switched off](/guides/missing-shapes/#switch-a-shape-off) |
+| `enabled` | nothing | Outputs that are sent although the library would leave them out |
+
+Change them with `with_mode`, `with_smoothing(gain, drift)`, `with_disabled(outputs, part, mode)` and `with_enabled(outputs)`.
+
+## For a program
+
+Each has also a `config`: the first settings of every new connection. `refresh_ms` says how often the values are sent again when nothing changes.
+
+### VRChat and ChilloutVR: `VrchatOptions`
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `avatar_poll_ms` | 500 | How often the library looks whether the avatar has changed |
+| `refresh_ms` | 1000 | |
+
+### iFacialMocap: `IfacialmocapOptions`
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `facemotion3d` | true | The way to write numbers. [Warudo needs false](/programs/warudo/) |
+| `discovery_port` | 49983 | |
+| `refresh_ms` | 250 | |
+
+### Live Link Face: `LivelinkOptions`
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `subject` | `BlendshapeRouterInterface` | The name in Unreal Engine |
+| `device_id` | random | |
+| `frame_rate_numerator`, `frame_rate_denominator` | 60, 1 | The frame rate for the timecode. Set both with `with_frame_rate(60, 1)` |
+| `refresh_ms` | 250 | |
+
+### MeowFace: `MeowfaceOptions`
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `discovery_port` | 21412 | |
+| `refresh_ms` | 250 | |
+
+### FoxyFace: `FoxyfaceOptions`
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `discovery_port` | 57130 | |
+| `refresh_ms` | 250 | |
+| `read_timeout_ms` | 1000 | After this time without data the module says that the tracker is gone. Longer than `refresh_ms` |
+
+### Project Babble: `BabbleOptions`
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `version` | `Both` | Which messages are sent. A module takes the ones that it knows |
+| `refresh_ms` | 1000 | |

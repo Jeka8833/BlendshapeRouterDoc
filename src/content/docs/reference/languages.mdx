@@ -1,0 +1,46 @@
+---
+title: Differences between languages
+description: How names are written in Rust, C#, Java and Python, and what to know about each language.
+sidebar:
+  order: 5
+---
+
+The library is the same in all languages. Only the names follow the habits of each one.
+
+| | Rust | C# | Java | Python |
+|---|---|---|---|---|
+| Method | `router.add_source` | `router.AddSource` | `router.addSource` | `router.add_source` |
+| Method for a program | `discover_vrchat(&router, ..)` | `router.DiscoverVrchat(..)` | `router.discoverVrchat(..)` | `router.discover_vrchat(..)` |
+| Shape | `Parameter::JawOpen` | `Parameter.JawOpen` | `Parameter.JAW_OPEN` | `Parameter.JAW_OPEN` |
+| Output `v2/JawOpen` | `VrchatOutput::V2JawOpen` | `Output.VrcV2JawOpen` | `Output.VRC_V2_JAW_OPEN` | `Output.VRC_V2_JAW_OPEN` |
+| Function without a router | `gaze_to_quaternion` | `BlendshapeRouterLibrary.GazeToQuaternion` | `BlendshapeRouter.gazeToQuaternion` | `gaze_to_quaternion` |
+| Default settings | `VrchatOptions::new()` | `VrchatOptions.Defaults()` | `VrchatOptions.defaults()` | `VrchatOptions.defaults()` |
+| Error | `Error`, `error.code()` | `RouterErrorException`, `e.Error.Code` | `RouterError`, `e.code` | `RouterErrorException`, `e.error.code` |
+
+## Rust
+
+- Every protocol has its own enum of outputs: `VrchatOutput`, `LivelinkOutput` and so on.
+- Times are `Timestamp` and `Duration`.
+- The journal goes to the crate `log`.
+- Dropping the last `Router` stops everything, as `shutdown` does.
+- Only here you can write [your own filter](/extend/own-filter/) and [your own protocol](/extend/own-protocol/).
+
+## C#
+
+- `Router` is `IDisposable`. Dispose it only when no other thread uses it.
+- `ConnectionFilter` and `AvatarConfigurator` are interfaces: write a small class for each.
+- `Quaternion` has the same name as the one of `System.Numerics`. If you use both, add `using Quaternion = BlendshapeRouter.Quaternion;`.
+- After an update compile your program again. A new DLL alone is not enough.
+
+## Java
+
+- Works from Java 8 on. Not on Android.
+- Call `close()` at the end, when no other thread uses the object.
+- Numbers of connections are `long`, numbers of sources are `int`.
+- Give every exception in your own functions a text. Without one the event says only `NullPointerException`.
+
+## Python
+
+- Write `callback(...)` around your functions: `router.set_connection_filter(callback(allow))`.
+- `osc_read` is asynchronous, use it with `await`.
+- A call holds the GIL only for some microseconds, so your other threads go on.

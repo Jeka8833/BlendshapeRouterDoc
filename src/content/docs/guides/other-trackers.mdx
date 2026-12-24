@@ -1,0 +1,54 @@
+---
+title: From other trackers
+description: How to give the shapes of ARKit, MediaPipe, iPhone apps and VRCFaceTracking.
+sidebar:
+  order: 3
+---
+
+## ARKit, MediaPipe and iPhone apps
+
+They have 52 shapes, this library has more. One of their shapes can move several of ours: give the same value to all of them.
+
+| ARKit | Give it to |
+|---|---|
+| `eyeBlinkLeft` | `EyeClosedLeft` |
+| `eyeSquintLeft`, `eyeWideLeft` | the same names |
+| `eyeLookUpLeft`, `eyeLookDownLeft`, `eyeLookInLeft`, `eyeLookOutLeft` | the same names |
+| `browDownLeft` | `BrowLowererLeft`, `BrowPinchLeft` |
+| `browInnerUp` | `BrowInnerUpLeft`, `BrowInnerUpRight` |
+| `browOuterUpLeft` | the same name |
+| `cheekPuff` | `CheekPuffLeft`, `CheekPuffRight` |
+| `cheekSquintLeft`, `noseSneerLeft` | the same names |
+| `jawOpen`, `jawForward`, `jawLeft`, `jawRight` | the same names |
+| `mouthClose` | `MouthClosed` |
+| `mouthFunnel` | `LipFunnelUpperLeft`, `LipFunnelUpperRight`, `LipFunnelLowerLeft`, `LipFunnelLowerRight` |
+| `mouthPucker` | `LipPuckerUpperLeft`, `LipPuckerUpperRight`, `LipPuckerLowerLeft`, `LipPuckerLowerRight` |
+| `mouthLeft` | `MouthUpperLeft`, `MouthLowerLeft` |
+| `mouthRight` | `MouthUpperRight`, `MouthLowerRight` |
+| `mouthSmileLeft` | `MouthCornerPullLeft` |
+| `mouthFrownLeft`, `mouthDimpleLeft`, `mouthStretchLeft`, `mouthPressLeft` | the same names |
+| `mouthRollUpper` | `LipSuckUpperLeft`, `LipSuckUpperRight` |
+| `mouthRollLower` | `LipSuckLowerLeft`, `LipSuckLowerRight` |
+| `mouthShrugUpper` | `MouthRaiserUpper` |
+| `mouthShrugLower` | `MouthRaiserLower` |
+| `mouthUpperUpLeft`, `mouthLowerDownLeft` | the same names |
+| `tongueOut` | `TongueOut` |
+
+The right side works in the same way. With this table a program that wants ARKit shapes, such as Unreal Engine, gets back exactly the values that you gave.
+
+**Check the sides.** Some apps call the sides as in a mirror. Close one eye and look at the avatar.
+
+## VRCFaceTracking
+
+The 88 shapes have the same names and the same order. Only two things are different:
+
+| VRCFaceTracking | Here |
+|---|---|
+| `Openness` of an eye | `EyeClosed` = 1 - `Openness` |
+| `PupilDiameter_MM` | `PupilDiameter` = `PupilDiameter_MM` / 10 |
+
+Which shapes does a module of VRCFaceTracking give? There is a [table of all modules](https://ue-example.jeka8833.pp.ua/#modules).
+
+## Something else
+
+Look at the [pictures of all shapes](/reference/shapes/) and choose the ones that look like yours. In the [3D viewer](https://ue-example.jeka8833.pp.ua/) you can move every shape with a slider.

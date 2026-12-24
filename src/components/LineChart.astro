@@ -1,0 +1,130 @@
+---
+// Lines over one horizontal axis. The numbers come from `src/data`, all words from the page.
+interface Props {
+	/** `x` and the lines by their keys. */
+	data: Record<string, unknown>;
+	/** Blue, then orange. `quiet` is a grey line for comparison. */
+	lines: { key: string; label: string; quiet?: boolean }[];
+	x: string;
+	y: string;
+	/** The lowest and the highest value of the vertical axis. */
+	range?: [number, number];
+	/** What the picture shows, for people who do not see it. */
+	alt: string;
+	caption?: string;
+}
+const { data, lines, x, y, range = [0, 1], alt, caption } = Astro.props;
+const across = data.x as number[];
+const [first, last] = [across[0], across[across.length - 1]];
+const step = last - first > 1.5 ? 0.5 : last - first > 1 ? 0.25 : 0.2;
+const ticks = Array.from({ length: Math.floor((last - first) / step + 1e-6) + 1 }, (_, i) => first + i * step);
+const place = (value: number) => ((value - first) / (last - first)) * 100;
+const height = (value: number) => ((value - range[0]) / (range[1] - range[0])) * 100;
+const rows = [range[0], (range[0] + range[1]) / 2, range[1]];
+let colour = 0;
+const drawn = lines.map((line) => ({
+	...line,
+	colour: line.quiet ? 'var(--quiet)' : `var(--line-${++colour})`,
+	points: (data[line.key] as number[]).map((v, i) => `${place(across[i]).toFixed(2)},${(100 - height(v)).toFixed(2)}`).join(' '),
+}));
+---
+
+<figure class="chart not-content">
+	<ul>
+		{drawn.map((line) => <li style={`--colour: ${line.colour}`}>{line.label}</li>)}
+	</ul>
+	<p class="y">{y}</p>
+	<div class="plot" role="img" aria-label={alt}>
+		{rows.map((v) => <span class="row" style={`bottom: ${height(v)}%`}>{Number(v.toFixed(2))}</span>)}
+		{ticks.map((v) => <span class="column" style={`left: ${place(v)}%`}>{Number(v.toFixed(2))}</span>)}
+		<svg viewBox="0 0 100 100" preserveAspectRatio="none">
+			{drawn.map((line) => <polyline points={line.points} style={`stroke: ${line.colour}`} />)}
+		</svg>
+	</div>
+	<p class="x">{x}</p>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+	.chart {
+		--quiet: #a3a3a3;
+		--line-1: #257de0;
+		--line-2: #f47230;
+		margin-block: 1.5rem;
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.75rem;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-xs);
+	}
+	:global([data-theme='dark']) .chart {
+		--quiet: #7a7a7a;
+		--line-1: #338ced;
+		--line-2: #e76624;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 1.25rem;
+		margin-bottom: 0.75rem;
+		padding: 0;
+		list-style: none;
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm);
+	}
+	li {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	li::before {
+		content: '';
+		width: 1.25rem;
+		height: 3px;
+		border-radius: 2px;
+		background: var(--colour);
+	}
+	.plot {
+		position: relative;
+		height: 13rem;
+		margin: 0.6rem 0.25rem 1.6rem 2.1rem;
+	}
+	.row {
+		position: absolute;
+		inset-inline: 0;
+		border-bottom: 1px solid var(--sl-color-hairline);
+		text-indent: -2.1rem;
+		line-height: 0;
+	}
+	.column {
+		position: absolute;
+		top: 100%;
+		translate: -50% 0.5rem;
+	}
+	.row,
+	.column {
+		font-variant-numeric: tabular-nums;
+	}
+	svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+	polyline {
+		fill: none;
+		stroke-width: 2px;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+		vector-effect: non-scaling-stroke;
+	}
+	.x {
+		text-align: end;
+	}
+	figcaption {
+		margin-top: 0.75rem;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+</style>

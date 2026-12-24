@@ -1,0 +1,123 @@
+---
+title: Settings for every avatar
+description: Give each avatar its own settings, also after a change of the avatar.
+sidebar:
+  order: 8
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Flow from '~/components/Flow.astro';
+
+Every avatar is different. One has an ugly frown, another one trembles. So the settings belong to the **avatar**, and with a new avatar they start again.
+
+<Flow
+	main={1}
+	steps={['The avatar changes', 'The library asks you: which settings?', 'The face moves with these settings']}
+/>
+
+Your answer is a function. It gets the ID of the avatar and returns the settings:
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+router.set_avatar_configurator(|request| {
+    let config = ConnectionConfig::new();
+    Ok(match request.avatar_id.as_str() {
+        "avtr_1234" => config.with_mode(SolverMode::Exact),
+        _ => config, // all other avatars
+    })
+})?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+router.SetAvatarConfigurator(new MyAvatars());
+```
+
+```csharp
+class MyAvatars : AvatarConfigurator
+{
+    public ConnectionConfig OnAvatar(AvatarRequest request) => request.AvatarId switch
+    {
+        "avtr_1234" => ConnectionConfig.Defaults().WithMode(SolverMode.Exact),
+        _ => ConnectionConfig.Defaults(), // all other avatars
+    };
+}
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+router.setAvatarConfigurator(request -> {
+    ConnectionConfig settings = ConnectionConfig.defaults();
+    if (request.avatarId.equals("avtr_1234")) return settings.withMode(SolverMode.EXACT);
+    return settings; // all other avatars
+});
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+def my_avatars(request: AvatarRequest) -> ConnectionConfig:
+    settings = ConnectionConfig.defaults()
+    if request.avatar_id == "avtr_1234":
+        return settings.with_mode(SolverMode.EXACT)
+    return settings  # all other avatars
+
+
+router.set_avatar_configurator(callback(my_avatars))
+```
+
+</TabItem>
+</Tabs>
+
+The request also has a list of all outputs that this avatar can take. The same rule as for every question of the library: answer within 2 seconds.
+
+## Save them
+
+The library saves nothing. The usual way in a program with a window:
+
+1. The user changes something: call `configure` with the new settings, and save them in your file under the ID of the avatar.
+2. The avatar comes back: your function finds them in the file and returns them.
+
+## Settings do not change, they give new ones
+
+`with_mode` and the other methods do not change the settings that you have. They return new ones, so use the result:
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+let config = ConnectionConfig::new().with_mode(SolverMode::Exact).with_smoothing(1.2, 2.0);
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+ConnectionConfig config = ConnectionConfig.Defaults().WithMode(SolverMode.Exact).WithSmoothing(1.2, 2.0);
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+ConnectionConfig config = ConnectionConfig.defaults().withMode(SolverMode.EXACT).withSmoothing(1.2, 2.0);
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+config = ConnectionConfig.defaults().with_mode(SolverMode.EXACT).with_smoothing(1.2, 2.0)
+```
+
+</TabItem>
+</Tabs>
+
+Always begin with the default settings: they get new fields in new versions, and your code still works.

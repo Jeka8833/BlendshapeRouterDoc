@@ -1,0 +1,177 @@
+---
+title: Your first face
+description: A complete program that moves an avatar, in Rust, C#, Java and Python.
+sidebar:
+  order: 3
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+This program needs no tracker. For ten seconds it opens and closes the mouth of your avatar.
+
+<Steps>
+
+1. Start VRChat. Open the round menu, then **Options**, **OSC**, and switch it on.
+
+2. Put on an avatar with face tracking. No VRChat? See [the other programs](/programs/overview/).
+
+3. Run this program:
+
+   <Tabs syncKey="language">
+   <TabItem label="Rust">
+
+   ```rust title="src/main.rs"
+   use blendshape_router_core::*;
+   use blendshape_router_vrcft::*;
+   use std::time::{Duration, Instant};
+
+   fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
+       let router = Router::new();
+       discover_vrchat(&router, VrchatOptions::new())?;
+
+       // What we give, in this order
+       let face = router.add_source(&[Parameter::JawOpen, Parameter::MouthCornerPullLeft, Parameter::MouthCornerPullRight])?;
+
+       let start = Instant::now();
+       while start.elapsed().as_secs() < 10 {
+           let mouth = (start.elapsed().as_secs_f32() * 3.0).sin() / 2.0 + 0.5; // from 0 to 1 and back
+           router.submit(face, &[mouth, 1.0, 1.0])?;
+           std::thread::sleep(Duration::from_millis(16));
+       }
+       router.shutdown();
+       Ok(())
+   }
+   ```
+
+   </TabItem>
+   <TabItem label="C#">
+
+   ```csharp title="Program.cs"
+   using System.Diagnostics;
+   using BlendshapeRouter;
+
+   using var router = new Router();
+   router.DiscoverVrchat(VrchatOptions.Defaults());
+
+   // What we give, in this order
+   uint face = router.AddSource([Parameter.JawOpen, Parameter.MouthCornerPullLeft, Parameter.MouthCornerPullRight]);
+
+   var clock = Stopwatch.StartNew();
+   while (clock.Elapsed.TotalSeconds < 10)
+   {
+       float mouth = MathF.Sin((float)clock.Elapsed.TotalSeconds * 3) / 2 + 0.5f; // from 0 to 1 and back
+       router.Submit(face, [mouth, 1, 1]);
+       Thread.Sleep(16);
+   }
+   router.Shutdown();
+   ```
+
+   </TabItem>
+   <TabItem label="Java">
+
+   ```java title="FirstFace.java"
+   import io.github.jeka8833.blendshaperouter.*;
+   import java.util.Arrays;
+
+   public class FirstFace {
+       public static void main(String[] args) throws InterruptedException {
+           Router router = new Router();
+           router.discoverVrchat(VrchatOptions.defaults());
+
+           // What we give, in this order
+           int face = router.addSource(Arrays.asList(
+                   Parameter.JAW_OPEN, Parameter.MOUTH_CORNER_PULL_LEFT, Parameter.MOUTH_CORNER_PULL_RIGHT));
+
+           long start = System.nanoTime();
+           for (double time = 0; time < 10; time = (System.nanoTime() - start) / 1e9) {
+               float mouth = (float) (Math.sin(time * 3) / 2 + 0.5); // from 0 to 1 and back
+               router.submit(face, new float[]{mouth, 1, 1});
+               Thread.sleep(16);
+           }
+           router.shutdown();
+           router.close();
+       }
+   }
+   ```
+
+   </TabItem>
+   <TabItem label="Python">
+
+   ```python title="first_face.py"
+   import math
+   import time
+
+   from blendshape_router import *
+
+   router = Router()
+   router.discover_vrchat(VrchatOptions.defaults())
+
+   # What we give, in this order
+   face = router.add_source([Parameter.JAW_OPEN, Parameter.MOUTH_CORNER_PULL_LEFT, Parameter.MOUTH_CORNER_PULL_RIGHT])
+
+   start = time.monotonic()
+   while (now := time.monotonic() - start) < 10:
+       mouth = math.sin(now * 3) / 2 + 0.5  # from 0 to 1 and back
+       router.submit(face, [mouth, 1.0, 1.0])
+       time.sleep(1 / 60)
+
+   router.shutdown()
+   ```
+
+   </TabItem>
+   </Tabs>
+
+</Steps>
+
+Your avatar smiles, and its mouth opens and closes. If not, see [Nothing moves](/guides/nothing-moves/).
+
+## What happened
+
+1. **`Router`** is the whole library in one object. Create it once and keep it.
+2. **Discover** looks for VRChat and ChilloutVR on this computer. It works in the background, so the game can also start later.
+3. **Add a source** says once which numbers you will give, and in which order.
+4. **Submit** gives one frame: the numbers in that order. It returns at once and never waits for the game.
+5. **Shutdown** stops everything.
+
+## More programs at the same time
+
+One line for each. The face goes to all of them:
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+use blendshape_router_general::*;
+
+let unreal = connect_livelink(&router, "127.0.0.1:11111".parse()?, LivelinkOptions::new())?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+ulong unreal = router.ConnectLivelink("127.0.0.1:11111", LivelinkOptions.Defaults());
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+long unreal = router.connectLivelink("127.0.0.1:11111", LivelinkOptions.defaults());
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+unreal = router.connect_livelink("127.0.0.1:11111", LivelinkOptions.defaults())
+```
+
+</TabItem>
+</Tabs>
+
+## Next
+
+- [How it works](/start/how-it-works/), with pictures
+- [Give your face](/guides/input/): connect your own tracker
+- [Prepare every program](/programs/overview/)

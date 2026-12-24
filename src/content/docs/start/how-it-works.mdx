@@ -1,0 +1,69 @@
+---
+title: How it works
+description: From the numbers of a tracker to the face of an avatar, step by step and with pictures.
+sidebar:
+  order: 4
+---
+
+import Faces from '~/components/Faces.astro';
+import Flow from '~/components/Flow.astro';
+import missing from '~/data/missing.json';
+
+## A face is a list of numbers
+
+Every number is one movement, a **shape**. 0 means that nothing happens, 1 is the whole movement.
+
+<Faces
+	items={[
+		{ image: 'shape/zero', title: 'All shapes are 0', text: 'A calm face' },
+		{ image: 'shape/half', title: 'JawOpen = 0.5', text: 'Half of the way' },
+		{ image: 'shape/one', title: 'JawOpen = 1', text: 'The whole way' },
+		{ image: 'shape/two', title: 'JawOpen = 0.5 and MouthCornerPull = 1', text: 'Shapes add up' },
+	]}
+/>
+
+The library knows 88 shapes of the standard [Unified Expressions](https://docs.vrcft.io/docs/tutorial-avatars/tutorial-avatars-extras/unified-blendshapes), and also the eyelids, the look, the pupils and the head. You give the ones that you have. The others stay 0. [Look at all shapes](/reference/shapes/).
+
+## The way of a frame
+
+<Flow
+	main={2}
+	steps={['Your numbers', 'Filters, if you want them', 'The closest face for this program', 'Its own numbers', 'The network']}
+	caption="Every program has its own way and its own thread. A slow one does not stop the others."
+/>
+
+1. **Your numbers** come in with `submit`.
+2. **[Filters](/guides/filters/)** take away trembling and correct the range. Nothing is filtered until you ask for it.
+3. **The closest face**: see below.
+4. **Its own numbers**: names, units and directions as the program wants them.
+5. **The network**: only what has changed is sent, and lost messages are repeated.
+
+## The closest face
+
+An avatar can have 100 shapes or only 5. This one has {missing.outputs} parameters and none of them wrinkles the nose:
+
+<Faces
+	items={[
+		{ image: 'missing/you', title: 'You are angry' },
+		{ image: 'missing/formulas', title: 'Every number by itself', text: `The nose is missing, so nothing happens there. Difference: ${missing.formulas_mm} mm` },
+		{ image: 'missing/library', title: 'The closest face', text: `The upper lip goes up instead. Difference: ${missing.library_mm} mm` },
+	]}
+	caption="Calculated by the library. Orange: here the avatar differs from you. The difference is an average over all points of the head."
+/>
+
+The library has a 3D model of a head inside. It knows how each shape moves the skin, so it can search for the values that bring every point as near as possible to your face. It does this for every frame.
+
+[More about missing shapes, and how to switch one off](/guides/missing-shapes/)
+
+## What the library does by itself
+
+- It finds games on this computer and notices when they end.
+- It asks VRChat which parameters the avatar has, again after every change of the avatar.
+- It sends to several programs at the same time.
+- It repeats values, because messages can get lost on the way.
+
+## What stays your work
+
+- Finding the face in the picture of the camera.
+- Saving the settings of your users.
+- Showing messages. The library writes nothing on the screen: [ask it for events](/guides/connections/#what-happens).

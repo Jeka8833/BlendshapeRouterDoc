@@ -1,0 +1,75 @@
+---
+title: Nothing moves
+description: What to look at, step by step, when the avatar stands still.
+sidebar:
+  order: 11
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Go through these steps from the top. Each one tells where the problem is.
+
+<Steps>
+
+1. **Look at the events.** [`poll_events`](/guides/connections/#what-happens) says what the library knows. `Denied` means that the program is on another computer or your filter refused it. `Failed` has a reason in its text.
+
+2. **Is there a connection?** Ask `connections()`.
+   - The list is empty: the program was not found. Is it running? Is OSC on? Look at [its page](/programs/overview/).
+   - The state is `Preparing`: the avatar is not known yet. Wait a moment or change the avatar.
+
+3. **Does the avatar have a face?** Ask `outputs(connection)`. An empty list means that this avatar has no face tracking. Try another one.
+
+4. **Do your frames arrive?** In `diagnostics(connection)` the number `frames` must grow. If not, look whether `submit` gives an error. The number `packets` counts what is sent.
+
+5. **Move one value without your tracker.** This opens and closes the mouth by itself:
+
+   <Tabs syncKey="language">
+   <TabItem label="Rust">
+
+   ```rust
+   router.start_test(connection, VrchatOutput::V2JawOpen.into())?;
+   ```
+
+   </TabItem>
+   <TabItem label="C#">
+
+   ```csharp
+   router.StartTest(connection, Output.VrcV2JawOpen);
+   ```
+
+   </TabItem>
+   <TabItem label="Java">
+
+   ```java
+   router.startTest(connection, Output.VRC_V2_JAW_OPEN);
+   ```
+
+   </TabItem>
+   <TabItem label="Python">
+
+   ```python
+   router.start_test(connection, Output.VRC_V2_JAW_OPEN)
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   It works? Then the connection is fine and your numbers are the problem. `stop_test` ends the test.
+
+</Steps>
+
+## It moves, but wrong
+
+| You see | Look here |
+|---|---|
+| The wrong eye closes | [Left is your own left](/guides/input/#left-is-your-own-left) |
+| Eyes are closed when they should be open | [Eyelids](/guides/eyes-and-head/#eyelids): 1 is closed |
+| The head turns to the wrong side | [The head](/guides/eyes-and-head/#the-head) |
+| The face trembles | [Filters](/guides/filters/) |
+| The mouth never closes | [Calibration](/guides/filters/#calibration-use-the-whole-range) |
+| The face jumps between two expressions | Two programs send at the same time, for example VRCFaceTracking. Stop one |
+| Only the head moves in Warudo | [Warudo](/programs/warudo/): one setting is different there |
+
+## The journal
+
+For details there is `poll_log`. In Rust the library writes to the usual crate `log`.

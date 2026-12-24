@@ -1,0 +1,108 @@
+---
+title: Eyes and head
+description: Eyelids, the look, pupils and the rotation of the head, with a picture for every direction.
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Faces from '~/components/Faces.astro';
+
+## Eyelids
+
+0 is an open eye and 1 is a closed one. `EyeWide` is a parameter of its own and opens the eye more than usual.
+
+<Faces
+	items={[
+		{ image: 'input/wide', title: 'EyeWide = 1' },
+		{ image: 'input/open', title: 'EyeClosed = 0' },
+		{ image: 'input/half-closed', title: 'EyeClosed = 0.5' },
+		{ image: 'input/closed', title: 'EyeClosed = 1' },
+	]}
+/>
+
+Your tracker says how far the eye is **open**? Then give `1 - openness`.
+
+## The look
+
+Two numbers from -1 to 1 are enough: `x` to the own right, `y` up. 1 is 30 degrees.
+
+<Faces
+	items={[
+		{ image: 'input/gaze-right', title: 'x = 1', text: 'To the own right' },
+		{ image: 'input/gaze-left', title: 'x = -1', text: 'To the own left' },
+		{ image: 'input/gaze-up', title: 'y = 1', text: 'Up' },
+		{ image: 'input/gaze-down', title: 'y = -1', text: 'Down' },
+	]}
+/>
+
+The library wants a rotation, a *quaternion* of four numbers. It makes one for you:
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+let eyes = router.add_source(&[Parameter::EyeRotationLeft, Parameter::EyeRotationRight])?;
+let look = gaze_to_quaternion(0.3, -0.1)?;
+let one = [look.x, look.y, look.z, look.w]; // a rotation takes 4 places in a frame
+router.submit(eyes, &[one, one].concat())?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+uint eyes = router.AddSource([Parameter.EyeRotationLeft, Parameter.EyeRotationRight]);
+Quaternion look = BlendshapeRouterLibrary.GazeToQuaternion(0.3f, -0.1f);
+// a rotation takes 4 places in a frame
+router.Submit(eyes, [look.X, look.Y, look.Z, look.W, look.X, look.Y, look.Z, look.W]);
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+int eyes = router.addSource(Arrays.asList(Parameter.EYE_ROTATION_LEFT, Parameter.EYE_ROTATION_RIGHT));
+Quaternion look = BlendshapeRouter.gazeToQuaternion(0.3f, -0.1f);
+// a rotation takes 4 places in a frame
+router.submit(eyes, new float[]{look.x, look.y, look.z, look.w, look.x, look.y, look.z, look.w});
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+eyes = router.add_source([Parameter.EYE_ROTATION_LEFT, Parameter.EYE_ROTATION_RIGHT])
+look = gaze_to_quaternion(0.3, -0.1)
+one = [look.x, look.y, look.z, look.w]  # a rotation takes 4 places in a frame
+router.submit(eyes, one + one)
+```
+
+</TabItem>
+</Tabs>
+
+A tracker that gives the look as eight shapes (`EyeLookUpLeft`, `EyeLookInRight` and so on) can give these instead. Give only one of the two ways.
+
+## Pupils
+
+`PupilDiameterLeft` and `PupilDiameterRight` are in **centimetres**: a pupil of 4 mm is 0.4. The number 0 means "no data".
+
+## The head
+
+`HeadRotation` is a quaternion too. These are the positive directions:
+
+<Faces
+	items={[
+		{ image: 'head/straight', title: 'Straight', text: 'x, y, z = 0 and w = 1' },
+		{ image: 'head/x', title: 'Around X', text: 'The person looks down' },
+		{ image: 'head/y', title: 'Around Y', text: 'The person turns to the own right' },
+		{ image: 'head/z', title: 'Around Z', text: 'The head tilts to the own left shoulder' },
+	]}
+	caption="X points to the own right, Y up, Z forward, out of the face."
+/>
+
+For a rotation by the angle `a` around one axis, this axis gets `sin(a / 2)` and `w` gets `cos(a / 2)`. Around X by 20 degrees: x = 0.17, y = 0, z = 0, w = 0.98.
+
+`HeadPositionX`, `HeadPositionY` and `HeadPositionZ` go from -1 to 1, in the same directions. For programs that want metres, 1 is half a metre.
+
+Turned to the wrong side? Change the sign in **your** numbers. The library then has the right direction for every program.

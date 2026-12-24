@@ -1,0 +1,29 @@
+---
+title: All programs
+description: Which method belongs to which program, and which programs were tried.
+sidebar:
+  order: 1
+---
+
+| Program | Method | Tried by us |
+|---|---|---|
+| [VRChat](/programs/vrchat/) | `discover_vrchat` | yes |
+| [ChilloutVR](/programs/chilloutvr/) | `discover_vrchat`, the same | yes |
+| [Warudo](/programs/warudo/) and others that understand iFacialMocap or Facemotion3D | `connect_ifacialmocap`, `discover_ifacialmocap` | Warudo 0.15 |
+| [Unreal Engine](/programs/unreal-engine/), Live Link Face | `connect_livelink` | Unreal Engine 5.8 with a MetaHuman |
+| [VRCFaceTracking](/programs/vrcfacetracking/) with the module MeowFace or FoxyFace | `discover_meowface`, `discover_foxyface` | not in the real program yet |
+| [VRCFaceTracking](/programs/vrcfacetracking/) with a module of Project Babble | `connect_babble` | not in the real program yet |
+
+You can use several at the same time. Each one gets its own values.
+
+## Names in your language
+
+These pages write names as in Python. In the other languages only the form is different:
+
+| Python | C# | Java | Rust |
+|---|---|---|---|
+| `router.discover_vrchat(...)` | `router.DiscoverVrchat(...)` | `router.discoverVrchat(...)` | `discover_vrchat(&router, ...)` |
+| `router.poll_events(100)` | `router.PollEvents(100)` | `router.pollEvents(100)` | `router.poll_events(100)` |
+| `Parameter.JAW_OPEN` | `Parameter.JawOpen` | `Parameter.JAW_OPEN` | `Parameter::JawOpen` |
+
+[More about names](/reference/languages/)

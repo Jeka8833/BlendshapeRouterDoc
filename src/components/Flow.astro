@@ -1,0 +1,92 @@
+---
+// Boxes with arrows between them, from left to right, on a phone from top to bottom. All words come from the page.
+interface Props {
+	/** A box, or several boxes above each other. */
+	steps: (string | string[])[];
+	/** The number of the step that stands out, from 0. */
+	main?: number;
+	caption?: string;
+}
+const { steps, main, caption } = Astro.props;
+---
+
+<figure class="flow not-content">
+	<ol>
+		{
+			steps.map((step, index) => (
+				<li class:list={{ main: index === main }}>
+					{[step].flat().map((text) => (
+						<span>{text}</span>
+					))}
+				</li>
+			))
+		}
+	</ol>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+	.flow {
+		margin-block: 1.5rem;
+		container-type: inline-size;
+	}
+	ol {
+		display: flex;
+		align-items: center;
+		gap: 2.25rem;
+		padding: 1.25rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.75rem;
+		list-style: none;
+	}
+	li {
+		position: relative;
+		flex: 1;
+		display: grid;
+		gap: 0.4rem;
+	}
+	span {
+		padding: 0.5rem 0.6rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm);
+		line-height: 1.35;
+		text-align: center;
+	}
+	.main span {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		font-weight: 600;
+	}
+	li + li::before {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: -1.8rem;
+		width: 1.35rem;
+		height: 0.8rem;
+		translate: 0 -50%;
+		background: var(--sl-color-gray-3);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 8h24M19 2l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+	figcaption {
+		margin-top: 0.6rem;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+	@container (max-width: 38rem) {
+		ol {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 2rem;
+		}
+		li + li::before {
+			top: -1.4rem;
+			left: 50%;
+			translate: -50% 0;
+			rotate: 90deg;
+		}
+	}
+</style>

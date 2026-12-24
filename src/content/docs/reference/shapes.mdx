@@ -1,0 +1,160 @@
+---
+title: All shapes
+description: A picture of every shape of the face, the tongue and the neck.
+sidebar:
+  order: 1
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { LinkCard } from '@astrojs/starlight/components';
+import Shapes from '~/components/Shapes.astro';
+
+Every picture shows a shape at 1, the whole movement. Orange is the part that moves. Shapes with two sides are shown with both: `BrowInnerUp` means `BrowInnerUpLeft` and `BrowInnerUpRight`.
+
+<LinkCard
+	title="Move them yourself"
+	description="The same head in 3D, with a slider for every shape."
+	href="https://ue-example.jeka8833.pp.ua/"
+/>
+
+Left and right are the sides of the person, so in the pictures they are the other way round.
+
+## Eyes
+
+<Shapes
+	both="Left and Right"
+	items={[
+		{ name: 'EyeClosed', sides: true, text: 'The eye closes' },
+		{ name: 'EyeWide', sides: true, text: 'The eye opens more than usual' },
+		{ name: 'EyeSquint', sides: true, text: 'The lids come together, as in bright light' },
+		{ name: 'EyeLookUp', sides: true, text: 'The eye looks up' },
+		{ name: 'EyeLookDown', sides: true, text: 'The eye looks down' },
+		{ name: 'EyeLookIn', sides: true, text: 'The eye looks to the nose' },
+		{ name: 'EyeLookOut', sides: true, text: 'The eye looks to the ear' },
+	]}
+/>
+
+`EyeLook` is one of two ways to give the look, [here is the other one](/guides/eyes-and-head/#the-look).
+
+## Brows
+
+<Shapes
+	both="Left and Right"
+	items={[
+		{ name: 'BrowInnerUp', sides: true, text: 'The inner end of the brow goes up' },
+		{ name: 'BrowOuterUp', sides: true, text: 'The outer end of the brow goes up' },
+		{ name: 'BrowLowerer', sides: true, text: 'The outer part of the brow goes down' },
+		{ name: 'BrowPinch', sides: true, text: 'The brows come together above the nose' },
+	]}
+/>
+
+## Nose and cheeks
+
+<Shapes
+	both="Left and Right"
+	items={[
+		{ name: 'NoseSneer', sides: true, text: 'The side of the nose and the upper lip go up' },
+		{ name: 'NasalDilation', sides: true, text: 'The nostril gets wider' },
+		{ name: 'NasalConstrict', sides: true, text: 'The nostril gets narrower' },
+		{ name: 'CheekPuff', sides: true, text: 'The cheek is full of air' },
+		{ name: 'CheekSuck', sides: true, text: 'The cheek is sucked in' },
+		{ name: 'CheekSquint', sides: true, text: 'The cheek goes up to the eye' },
+	]}
+/>
+
+## Jaw
+
+<Shapes
+	items={[
+		{ name: 'JawOpen', text: 'The mouth opens' },
+		{ name: 'MouthClosed', text: 'The jaw is open, but the lips stay together. Only together with JawOpen' },
+		{ name: 'JawLeft', text: 'The jaw goes to the own left' },
+		{ name: 'JawRight', text: 'The jaw goes to the own right' },
+		{ name: 'JawForward', text: 'The jaw goes forward' },
+		{ name: 'JawBackward', text: 'The jaw goes back' },
+		{ name: 'JawClench', text: 'The teeth press on each other' },
+		{ name: 'JawMandibleRaise', text: 'The jaw presses up, the chin rises' },
+	]}
+/>
+
+## Lips
+
+<Shapes
+	both="Left and Right"
+	items={[
+		{ name: 'LipFunnelUpper', sides: true, text: 'The upper lip turns out, as in "sh"' },
+		{ name: 'LipFunnelLower', sides: true, text: 'The lower lip turns out' },
+		{ name: 'LipPuckerUpper', sides: true, text: 'The upper lip as for a kiss' },
+		{ name: 'LipPuckerLower', sides: true, text: 'The lower lip as for a kiss' },
+		{ name: 'LipSuckUpper', sides: true, text: 'The upper lip rolls into the mouth' },
+		{ name: 'LipSuckLower', sides: true, text: 'The lower lip rolls into the mouth' },
+		{ name: 'LipSuckCorner', sides: true, text: 'The corner of the lips goes into the mouth' },
+	]}
+/>
+
+## Mouth
+
+<Shapes
+	both="Left and Right"
+	items={[
+		{ name: 'MouthCornerPull', sides: true, text: 'The corner of the mouth goes out and up: a smile' },
+		{ name: 'MouthCornerSlant', sides: true, text: 'The corner of the mouth tilts up' },
+		{ name: 'MouthFrown', sides: true, text: 'The corner of the mouth goes down' },
+		{ name: 'MouthStretch', sides: true, text: 'The corner of the mouth goes out and down, as in fear' },
+		{ name: 'MouthDimple', sides: true, text: 'The corner of the mouth goes back into the cheek' },
+		{ name: 'MouthUpperUp', sides: true, text: 'The upper lip goes up and shows the teeth' },
+		{ name: 'MouthUpperDeepen', sides: true, text: 'The fold next to the nose gets deeper' },
+		{ name: 'MouthLowerDown', sides: true, text: 'The lower lip goes down and shows the teeth' },
+		{ name: 'MouthPress', sides: true, text: 'The lips press on each other' },
+		{ name: 'MouthTightener', sides: true, text: 'The lips get narrow and tight' },
+		{ name: 'MouthRaiserUpper', text: 'The upper lip is pushed up' },
+		{ name: 'MouthRaiserLower', text: 'The lower lip is pushed up, a pout' },
+		{ name: 'MouthUpperLeft', text: 'The upper lip goes to the own left' },
+		{ name: 'MouthUpperRight', text: 'The upper lip goes to the own right' },
+		{ name: 'MouthLowerLeft', text: 'The lower lip goes to the own left' },
+		{ name: 'MouthLowerRight', text: 'The lower lip goes to the own right' },
+	]}
+/>
+
+## Tongue
+
+The first picture is the tongue at rest. The tip points to you and a little to the left.
+
+<Shapes
+	items={[
+		{ name: 'TongueRest', text: 'All shapes are 0. This is not a shape' },
+		{ name: 'TongueOut', text: 'The tongue comes out' },
+		{ name: 'TongueUp', text: 'The tongue goes up' },
+		{ name: 'TongueDown', text: 'The tongue goes down' },
+		{ name: 'TongueLeft', text: 'The tongue goes to the own left' },
+		{ name: 'TongueRight', text: 'The tongue goes to the own right' },
+		{ name: 'TongueRoll', text: 'The sides roll up to a tube' },
+		{ name: 'TongueCurlUp', text: 'The tip bends up' },
+		{ name: 'TongueBendDown', text: 'The tip bends down' },
+		{ name: 'TongueFlat', text: 'The tongue gets flat and wide' },
+		{ name: 'TongueSquish', text: 'The tongue gets narrow and thick' },
+		{ name: 'TongueTwistLeft', text: 'The tip turns around itself to the left' },
+		{ name: 'TongueTwistRight', text: 'The tip turns around itself to the right' },
+	]}
+/>
+
+## Neck and throat
+
+<Shapes
+	both="Left and Right"
+	items={[
+		{ name: 'NeckFlex', sides: true, text: 'The muscles of the neck get tight' },
+		{ name: 'ThroatSwallow', text: 'Swallowing' },
+	]}
+/>
+
+`SoftPalateClose` has no picture: it closes the way to the nose and cannot be seen from outside.
+
+## About the pictures
+
+They come from the project [Unified Expressions Example](https://github.com/Jeka8833/UnifiedExpressionsExample). There you can also download the models for Blender and other programs.
+
+These shapes are only approximate there: `CheekSuck`, `JawBackward`, `JawClench`, `JawMandibleRaise`, `LipSuckCorner`, `MouthCornerSlant`, `MouthTightener`, `MouthUpperDeepen`, `NasalConstrict`, `NasalDilation`, `NeckFlex` and `ThroatSwallow`.
+
+What is **not** a shape: [the rotation of the eyes and the head, and the pupils](/guides/eyes-and-head/).

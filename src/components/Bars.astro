@@ -1,0 +1,104 @@
+---
+// Which outputs of an avatar move, before and after. The numbers come from `src/data`, all words from the page.
+interface Props {
+	outputs: { name: string; before: number; after: number }[];
+	before: string;
+	after: string;
+	caption?: string;
+}
+const { outputs, before, after, caption } = Astro.props;
+---
+
+<figure class="bars not-content">
+	<table>
+		<thead>
+			<tr>
+				<th></th>
+				<th scope="col">{before}</th>
+				<th scope="col">{after}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				outputs.map(({ name, before, after }) => (
+					<tr>
+						<th scope="row">
+							<code>{name}</code>
+						</th>
+						<td>{before.toFixed(1)}</td>
+						<td>
+							<span class="bar">
+								<i style={`width: ${after * 100}%`} />
+								{before > 0 && <b style={`left: ${before * 100}%`} />}
+							</span>
+							{after.toFixed(1)}
+						</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+	.bars {
+		margin-block: 1.5rem;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--sl-text-sm);
+	}
+	th,
+	td {
+		padding: 0.4rem 0.75rem 0.4rem 0;
+		border-bottom: 1px solid var(--sl-color-hairline);
+		text-align: start;
+		font-weight: normal;
+	}
+	thead th {
+		color: var(--sl-color-gray-3);
+	}
+	td {
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	td:last-child {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+	thead th:last-child,
+	td:last-child {
+		width: auto;
+	}
+	.bar {
+		position: relative;
+		flex: 1;
+		min-width: 5rem;
+		height: 0.75rem;
+		border-radius: 0 4px 4px 0;
+		background: var(--sl-color-gray-6);
+	}
+	.bar i {
+		position: absolute;
+		inset: 0 auto 0 0;
+		border-radius: 0 4px 4px 0;
+		background: #257de0;
+	}
+	:global([data-theme='dark']) .bar i {
+		background: #338ced;
+	}
+	.bar b {
+		position: absolute;
+		inset-block: -3px;
+		width: 2px;
+		background: var(--sl-color-white);
+	}
+	figcaption {
+		margin-top: 0.6rem;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+</style>

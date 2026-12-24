@@ -1,0 +1,69 @@
+---
+title: Warudo and similar
+description: Programs that receive iFacialMocap or Facemotion3D.
+sidebar:
+  order: 4
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Many programs for streaming understand the iPhone app **iFacialMocap**. For them this library looks like such an iPhone.
+
+<Steps>
+
+1. In Warudo choose **iFacialMocap** as the face tracking.
+
+2. In your program:
+
+   <Tabs syncKey="language">
+   <TabItem label="Rust">
+
+   ```rust
+   let warudo = connect_ifacialmocap(&router, "127.0.0.1:49983".parse()?, IfacialmocapOptions::new().with_facemotion3d(false))?;
+   ```
+
+   </TabItem>
+   <TabItem label="C#">
+
+   ```csharp
+   ulong warudo = router.ConnectIfacialmocap("127.0.0.1:49983", IfacialmocapOptions.Defaults().WithFacemotion3d(false));
+   ```
+
+   </TabItem>
+   <TabItem label="Java">
+
+   ```java
+   long warudo = router.connectIfacialmocap("127.0.0.1:49983", IfacialmocapOptions.defaults().withFacemotion3d(false));
+   ```
+
+   </TabItem>
+   <TabItem label="Python">
+
+   ```python
+   warudo = router.connect_ifacialmocap("127.0.0.1:49983", IfacialmocapOptions.defaults().with_facemotion3d(False))
+   ```
+
+   </TabItem>
+   </Tabs>
+
+</Steps>
+
+## The head moves, the face does not
+
+That is the setting `facemotion3d`. There are two ways to write the numbers. Warudo understands only the way of iFacialMocap: `false`. Programs for Facemotion3D want `true`, which is the default. Try the other one if a face stands still.
+
+## On another computer
+
+<Steps>
+
+1. Use `discover_ifacialmocap` and [allow the other computer](/guides/connections/#allow-another-computer).
+
+2. In the receiver write the IP address of the computer with **your program** where it asks for the IP address of the iPhone.
+
+</Steps>
+
+Discovery finds out by itself which way of numbers is right. It does not work on the same computer, because both sides need the same port.
+
+## Good to know
+
+Warudo moves the character back to the middle some seconds after the head went to the side. Warudo does this by itself.

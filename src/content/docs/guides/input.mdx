@@ -1,0 +1,197 @@
+---
+title: Give your face
+description: Sources, frames, left and right, and what to do when a device is lost.
+sidebar:
+  order: 1
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Faces from '~/components/Faces.astro';
+
+:::note
+The code on the pages of this section goes on with the program from [Your first face](/start/first-face/). `router` and `face` come from there.
+:::
+
+## Describe it once, then send numbers
+
+A **source** is a list of what you will give. A **frame** is the numbers in the same order. Any order is fine.
+
+You have all 88 shapes in the order of VRCFaceTracking? Then you need no list:
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+let tracker = router.add_source(Parameter::unified_expressions())?;
+router.submit(tracker, &[0.0; 88])?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+uint tracker = router.AddSource(BlendshapeRouterLibrary.UnifiedExpressions());
+float[] frame = new float[88]; // the same array can be used again and again
+router.Submit(tracker, frame);
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+int tracker = router.addSource(BlendshapeRouter.unifiedExpressions());
+float[] frame = new float[88]; // the same array can be used again and again
+router.submit(tracker, frame);
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+tracker = router.add_source(unified_expressions())
+router.submit(tracker, [0.0] * 88)
+```
+
+</TabItem>
+</Tabs>
+
+What you do not give stays 0. Your tracker speaks another language, for example ARKit? See [From other trackers](/guides/other-trackers/).
+
+## Left is your own left
+
+Left and right are always the sides **of the person**, not of the picture.
+
+<Faces
+	items={[
+		{ image: 'input/left', title: 'EyeClosedLeft = 1', text: 'The person closes the own left eye. In the picture it is on the right.' },
+		{ image: 'shapes/JawRight', title: 'JawRight = 1', text: 'The jaw goes to the own right. In the picture to the left.' },
+	]}
+/>
+
+Some trackers count as in a mirror. Close one eye and look which number changes.
+
+## The time of the picture
+
+`submit` takes the time of the call. If you know when the camera took the picture, give that moment. Filters and Unreal Engine get better values from it.
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+let taken = Timestamp::now(); // when the picture is taken
+// ... find the face in the picture ...
+router.submit_at(face, taken, &[0.5, 1.0, 1.0])?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+long taken = BlendshapeRouterLibrary.NowNs(); // when the picture is taken
+// ... find the face in the picture ...
+router.SubmitAt(face, taken, [0.5f, 1f, 1f]);
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+long taken = BlendshapeRouter.nowNs(); // when the picture is taken
+// ... find the face in the picture ...
+router.submitAt(face, taken, new float[]{0.5f, 1f, 1f});
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+taken = now_ns()  # when the picture is taken
+# ... find the face in the picture ...
+router.submit_at(face, taken, [0.5, 1.0, 1.0])
+```
+
+</TabItem>
+</Tabs>
+
+This clock only counts forward. It has nothing to do with the clock on the wall, so nothing happens when somebody changes the time of the computer. A frame must not be older than the one before it.
+
+## Several devices
+
+Add a source for each device. They can have different speeds.
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+let tongue = router.add_source(&[Parameter::TongueOut])?;
+router.submit(tongue, &[1.0])?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+uint tongue = router.AddSource([Parameter.TongueOut]);
+router.Submit(tongue, [1f]);
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+int tongue = router.addSource(Collections.singletonList(Parameter.TONGUE_OUT));
+router.submit(tongue, new float[]{1f});
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+tongue = router.add_source([Parameter.TONGUE_OUT])
+router.submit(tongue, [1.0])
+```
+
+</TabItem>
+</Tabs>
+
+## A device is lost
+
+The last face stays when frames stop. If a device was switched off, say that there is **no data**. That is not the same as 0: the filters start again with the next value.
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+router.clear(&[Parameter::TongueOut])?; // or router.clear_all()?
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+router.Clear([Parameter.TongueOut]); // or router.ClearAll()
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+router.clear(Collections.singletonList(Parameter.TONGUE_OUT)); // or router.clearAll()
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+router.clear([Parameter.TONGUE_OUT])  # or router.clear_all()
+```
+
+</TabItem>
+</Tabs>
+
+## Four rules
+
+- **Do not smooth the values yourself.** Use the [filters](/guides/filters/).
+- **Do not repeat a frame** to be safe. The library repeats what can get lost.
+- **Give numbers from 0 to 1.** `NaN` is an error.
+- **A frame has all numbers of its source.** If one is missing, the whole frame is refused and you get an error.

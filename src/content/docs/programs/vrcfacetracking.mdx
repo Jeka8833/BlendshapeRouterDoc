@@ -1,0 +1,74 @@
+---
+title: VRCFaceTracking
+description: Send a face to VRCFaceTracking through the modules MeowFace, FoxyFace or Project Babble.
+sidebar:
+  order: 6
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+You do not need VRCFaceTracking for VRChat: this library talks to [the game itself](/programs/vrchat/). But if your users already have it, you can be a tracker for it.
+
+Take one of these modules. Install it in VRCFaceTracking first.
+
+| Module | What it takes | How it is found |
+|---|---|---|
+| [FoxyFace](https://github.com/Jeka8833/FoxyFace) | all 88 shapes, the eyes and the head | by itself |
+| [MeowFace](https://github.com/Jeka8833/MeowFaceVRCFTInterface) | fewer shapes, made for an app on a phone | by itself |
+| Project Babble | the mouth, new versions also the eyes | you give the address |
+
+**FoxyFace is the best choice** if you are free to choose.
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+discover_foxyface(&router, FoxyfaceOptions::new())?;
+// or
+discover_meowface(&router, MeowfaceOptions::new())?;
+// or
+connect_babble(&router, "127.0.0.1:8888".parse()?, BabbleOptions::new())?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+router.DiscoverFoxyface(FoxyfaceOptions.Defaults());
+// or
+router.DiscoverMeowface(MeowfaceOptions.Defaults());
+// or
+router.ConnectBabble("127.0.0.1:8888", BabbleOptions.Defaults());
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+router.discoverFoxyface(FoxyfaceOptions.defaults());
+// or
+router.discoverMeowface(MeowfaceOptions.defaults());
+// or
+router.connectBabble("127.0.0.1:8888", BabbleOptions.defaults());
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+router.discover_foxyface(FoxyfaceOptions.defaults())
+# or
+router.discover_meowface(MeowfaceOptions.defaults())
+# or
+router.connect_babble("127.0.0.1:8888", BabbleOptions.defaults())
+```
+
+</TabItem>
+</Tabs>
+
+- It does not matter what starts first. After a restart of VRCFaceTracking the face goes on.
+- Do not send to VRChat and to VRCFaceTracking at the same time: both would move the same avatar.
+
+:::note
+The modules were checked with their code, but not yet inside of the real VRCFaceTracking.
+:::

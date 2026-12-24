@@ -1,0 +1,38 @@
+---
+title: Your own filter
+description: Write a step for a chain in Rust.
+sidebar:
+  order: 1
+---
+
+In C#, Java and Python take the [ready steps](/guides/filters/): a `curve` can already be any function of one value. A step with a memory is written in Rust. The library itself stays as it is.
+
+A step gets a value and its time, and returns a new value:
+
+```rust
+use blendshape_router_core::{Chain, Parameter, Router, Step, Timestamp};
+
+/// Moves half of the way to the new value.
+#[derive(Clone, Default)]
+struct Half(Option<f64>);
+
+impl Step<f64> for Half {
+    fn apply(&mut self, value: f64, _time: Timestamp) -> f64 {
+        let last = self.0.unwrap_or(value);
+        *self.0.insert((last + value) / 2.0)
+    }
+
+    fn reset(&mut self) {
+        self.0 = None; // the next value passes unchanged
+    }
+}
+
+let router = Router::new();
+router.set_chain(&[Parameter::JawOpen, Parameter::JawLeft], Chain::new().number(Half::default()))?;
+```
+
+- Every parameter gets its own copy of the step, so each one has its own memory.
+- `apply` runs inside of `submit`. It must be quick and must not wait.
+- `reset` is called when the data was cleared, and before a new chain starts.
+- For rotations write a `Step<Quaternion>` and add it with `rotation` instead of `number`.
+- This filter gets slower with fewer frames per second. A better one looks at the time: `time.as_nanos()`.

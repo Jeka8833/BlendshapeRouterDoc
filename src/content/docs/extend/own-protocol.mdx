@@ -1,0 +1,88 @@
+---
+title: Your own protocol
+description: Send the face to a program that the library does not know yet, in Rust.
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Flow from '~/components/Flow.astro';
+
+You say **which numbers** your program wants and **how to write them**. The library does the rest: the closest face, smoothing, disabled shapes, repeats and the thread.
+
+<Flow main={1} steps={['The face', 'Your formulas', 'The library: closest face, smoothing, repeats', 'Your code writes the packet']} />
+
+The complete program has about 90 lines: [`own_protocol.rs`](https://github.com/Jeka8833/BlendshapeRouter/blob/main/examples/rust/src/bin/own_protocol.rs). These are its parts:
+
+<Steps>
+
+1. **The formulas**, in the file `formulas/my_protocol.toml`:
+
+   ```toml
+   format = 1
+   enum = "MyOutput"
+   prefix = "My"
+   about = "Outputs of my program."
+
+   [outputs]
+   MouthOpen = { number = 10000, name = "mouth_open", formula = "max(0, JawOpen - MouthClosed)" }
+   MouthX = { number = 10001, name = "mouth_x", formula = "MouthUpperRight - MouthUpperLeft", range = [-1, 1] }
+   ```
+
+   Your numbers begin at 10000. [All about formulas](/extend/formulas/)
+
+2. **The build script** turns them into Rust. A mistake in a formula stops the build and names the line.
+
+   ```rust title="build.rs"
+   fn main() {
+       blendshape_router_build::compile("formulas/my_protocol.toml");
+   }
+   ```
+
+   `Cargo.toml` needs `blendshape-router-core` in `[dependencies]` and `blendshape-router-build` in `[build-dependencies]`.
+
+3. **The packet**: your code gets the ready values.
+
+   ```rust title="src/main.rs"
+   include!(concat!(env!("OUT_DIR"), "/my_protocol.rs")); // the enum `MyOutput`
+
+   struct TextProtocol {
+       socket: UdpSocket,
+   }
+
+   impl Protocol for TextProtocol {
+       fn send(&mut self, packet: &Packet<'_>) -> Result<()> {
+           for (output, value) in packet.values() {
+               // write them in the form of your program
+           }
+           // send them over the socket
+       }
+   }
+   ```
+
+4. **The connection**:
+
+   ```rust title="src/main.rs"
+   let setup = Setup::new(ProtocolId::new(1000), address, Delivery::Snapshot)
+       .with_name("my program")
+       .with_formulas(MyOutput::formulas());
+   let connection = router.add_connection(setup, Box::new(TextProtocol { socket }))?;
+   ```
+
+</Steps>
+
+## How often is it sent?
+
+UDP loses messages, so the library repeats them. Choose what fits your program:
+
+| `Delivery` | What is in a packet | When it is sent |
+|---|---|---|
+| `Snapshot` | all values | when something has changed, 3 times more after that, then every 250 ms |
+| `EveryFrame` | all values and the time | for every frame, and every 250 ms without frames |
+| `Changes` | one or some values | the changed values and 2 repeats, the others in turn |
+
+:::tip[Before you write formulas]
+Look into the documentation or the code of the receiver and check three things: is "left" the own left, in which direction does every angle grow, and which unit has it. These are the usual mistakes.
+:::
+
+An own protocol works in Rust. C#, Java and Python can use only the ones that are built into the library.

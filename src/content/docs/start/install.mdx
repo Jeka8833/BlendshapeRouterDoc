@@ -1,0 +1,91 @@
+---
+title: Install
+description: How to add BlendshapeRouter to a program in Rust, C#, Java or Python.
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+:::caution[Not released yet]
+Version 0.1.0 is being prepared. The steps on this page will work after the first release.
+:::
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+Rust 1.100 or newer. In `Cargo.toml`:
+
+```toml
+[dependencies]
+blendshape-router-core = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }
+# VRChat and ChilloutVR
+blendshape-router-vrcft = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }
+# All other programs
+blendshape-router-general = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }
+```
+
+Leave out the crate that you do not need.
+
+</TabItem>
+<TabItem label="C#">
+
+.NET 10. Download `BlendshapeRouter.0.1.0.nupkg` from the [releases](https://github.com/Jeka8833/BlendshapeRouter/releases) into a folder `packages` next to your project, then:
+
+```sh
+dotnet add package BlendshapeRouter --source ./packages
+```
+
+</TabItem>
+<TabItem label="Java">
+
+Java 8 or newer. Download `blendshape-router-0.1.0.jar` from the [releases](https://github.com/Jeka8833/BlendshapeRouter/releases). Everything is inside, also the native libraries. For Gradle:
+
+```kotlin
+dependencies {
+    implementation(files("libs/blendshape-router-0.1.0.jar"))
+}
+```
+
+</TabItem>
+<TabItem label="Python">
+
+Python 3.11 or newer:
+
+```sh
+pip install blendshape-router
+```
+
+</TabItem>
+</Tabs>
+
+## Smaller packages
+
+The full package has everything. If you need only one half, take a small one. The code stays the same.
+
+| You need | C# | Java, Python | Rust |
+|---|---|---|---|
+| Everything | `BlendshapeRouter` | `blendshape-router` | both crates |
+| Only VRChat and ChilloutVR | `BlendshapeRouter.Vrcft` | `blendshape-router-vrcft` | `blendshape-router-vrcft` |
+| Only the other programs | `BlendshapeRouter.General` | `blendshape-router-general` | `blendshape-router-general` |
+
+Take exactly **one** package. For both halves take the full one, not the two small ones together.
+
+## Where it runs
+
+| | Rust, C# | Java | Python |
+|---|---|---|---|
+| Windows x64 | yes | yes | yes |
+| Windows ARM64 | yes | no | no |
+| Linux x64 and ARM64 | yes | yes | not ready yet |
+| macOS | yes | yes | not ready yet |
+
+There is no version for 32-bit systems and for Android. Linux needs glibc 2.28 or newer.
+
+:::note
+Until now the library was run on Windows x64 and Linux x64. Nobody has tried it on macOS and on ARM64 yet.
+:::
+
+## Next
+
+[Your first face](/start/first-face/)

@@ -1,0 +1,59 @@
+---
+title: Documentation
+description: Send one tracked face to VRChat, Unreal Engine, Warudo and other programs at the same time. For Rust, C#, Java and Python.
+template: splash
+hero:
+  title: One face. Every avatar.
+  tagline: BlendshapeRouter takes the face from your tracker and sends it to VRChat, Unreal Engine, Warudo and other programs at the same time. For Rust, C#, Java and Python.
+  image:
+    file: ../../assets/faces/hero.webp
+    alt: A smiling face. One half is a person, the other half is an avatar.
+  actions:
+    - text: Get started
+      link: /start/introduction/
+      icon: right-arrow
+    - text: Source code
+      link: https://github.com/Jeka8833/BlendshapeRouter
+      icon: github
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Faces from '~/components/Faces.astro';
+import Flow from '~/components/Flow.astro';
+
+## You give one face, the library does the rest
+
+<Flow
+	main={1}
+	steps={['Your tracker', 'BlendshapeRouter', ['VRChat, ChilloutVR', 'Unreal Engine', 'Warudo and similar', 'VRCFaceTracking']]}
+/>
+
+## The avatar cannot smile? The library finds another way
+
+An avatar rarely has all the shapes of a face. The library looks for the face that is closest to yours and builds it from the shapes that are there.
+
+<Faces
+	items={[
+		{ image: 'disabled/smile-you', title: 'You smile' },
+		{ image: 'disabled/smile-removed', title: 'An avatar without a smile', text: 'Orange: here it differs from you.' },
+		{ image: 'disabled/smile-replaced', title: 'The same avatar with this library', text: 'Other shapes make the smile.' },
+	]}
+/>
+
+[How this works](/guides/missing-shapes/)
+
+<CardGrid>
+	<Card title="Finds programs by itself" icon="magnifier">
+		Start VRChat before or after your program, change the avatar: the library notices it and goes on.
+	</Card>
+	<Card title="Smooth and quick" icon="rocket">
+		A frame takes some millionths of a second, and your program never waits for the network.
+	</Card>
+	<Card title="Filters included" icon="setting">
+		Trembling values, a mouth that never closes: [filters and calibration](/guides/filters/) are built in.
+	</Card>
+	<Card title="Four languages" icon="seti:config">
+		The same library for Rust, C#, Java and Python, on Windows, Linux and macOS.
+	</Card>
+</CardGrid>

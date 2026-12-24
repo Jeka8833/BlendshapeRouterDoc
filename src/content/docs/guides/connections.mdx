@@ -1,0 +1,196 @@
+---
+title: Connections and events
+description: How programs are found, how to allow other computers, and how to see what happens.
+sidebar:
+  order: 7
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Flow from '~/components/Flow.astro';
+
+A **connection** is one program that gets the face. There are two ways to make one:
+
+| | Discover | Connect |
+|---|---|---|
+| You give | Nothing | The address, for example `127.0.0.1:11111` |
+| The program starts later | It is found then | You connect anyway, it hears you as soon as it runs |
+| Works for | VRChat, ChilloutVR, iFacialMocap, MeowFace, FoxyFace | All programs. Unreal Engine and Project Babble need it |
+
+[Which one for which program](/programs/overview/)
+
+## What happens when a game is found
+
+<Flow
+	steps={['A game is found', 'May we connect?', 'Connected', 'The library reads the avatar', 'The face is sent']}
+	main={4}
+/>
+
+The question "May we connect?" goes to your **connection filter**. Without one the library connects only to programs on this computer.
+
+## Allow another computer
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+router.set_connection_filter(|request| {
+    let allowed = request.this_computer || request.address.ip().to_string() == "192.168.1.20";
+    Ok(if allowed { Decision::Allow } else { Decision::Deny })
+})?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+router.SetConnectionFilter(new MyComputers());
+```
+
+```csharp
+class MyComputers : ConnectionFilter
+{
+    public Decision OnConnection(ConnectionRequest request) =>
+        request.ThisComputer || request.Address.StartsWith("192.168.1.20:") ? Decision.Allow : Decision.Deny;
+}
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+router.setConnectionFilter(request ->
+        request.thisComputer || request.address.startsWith("192.168.1.20:") ? Decision.ALLOW : Decision.DENY);
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+def my_computers(request: ConnectionRequest) -> Decision:
+    allowed = request.this_computer or request.address.startswith("192.168.1.20:")
+    return Decision.ALLOW if allowed else Decision.DENY
+
+
+router.set_connection_filter(callback(my_computers))
+```
+
+</TabItem>
+</Tabs>
+
+The firewall of the other computer must let the messages through.
+
+:::caution
+The library calls your function from its own thread and waits at most 2 seconds. Do not touch windows and buttons in it directly.
+:::
+
+## What happens?
+
+The library never writes on the screen. Ask it for news, about once per second:
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+for event in router.poll_events(100) {
+    println!("{:?} {} {}", event.kind, event.name, event.message);
+    if event.kind == EventKind::AvatarChanged {
+        println!("the number of this connection: {:?}", event.connection);
+    }
+}
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+foreach (Event e in router.PollEvents(100))
+{
+    Console.WriteLine($"{e.Kind} {e.Name} {e.Message}");
+    if (e.Kind == EventKind.AvatarChanged) Console.WriteLine($"the number of this connection: {e.Connection}");
+}
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+for (Event event : router.pollEvents(100)) {
+    System.out.println(event.kind + " " + event.name + " " + event.message);
+    if (event.kind == EventKind.AVATAR_CHANGED) System.out.println("the number of this connection: " + event.connection);
+}
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+for event in router.poll_events(100):
+    print(event.kind.name, event.name, event.message)
+    if event.kind == EventKind.AVATAR_CHANGED:
+        print("the number of this connection:", event.connection)
+```
+
+</TabItem>
+</Tabs>
+
+| Event | Meaning |
+|---|---|
+| `Connected` | A program was found and allowed |
+| `AvatarChanged` | The avatar is known, its face moves from now on |
+| `Disconnected` | The game has ended |
+| `Denied` | Your filter said no, or the program is on another computer and there is no filter |
+| `Failed` | Something went wrong, the text says what |
+| `EventsLost` | You did not ask for a long time and old events are gone |
+
+:::tip
+New versions can bring new events. Ignore the ones that you do not know.
+:::
+
+## Look at a connection
+
+Every connection has a number. With it you can ask and change everything, for all programs in the same way:
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+for program in router.connections()? {
+    let count = router.diagnostics(program.id)?;
+    println!("{} at {}: {} frames, {} packets", program.name, program.address, count.frames, count.packets);
+}
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+foreach (ConnectionInfo program in router.Connections())
+{
+    Diagnostics count = router.Diagnostics(program.Id);
+    Console.WriteLine($"{program.Name} at {program.Address}: {count.Frames} frames, {count.Packets} packets");
+}
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+for (ConnectionInfo program : router.connections()) {
+    Diagnostics count = router.diagnostics(program.id);
+    System.out.println(program.name + " at " + program.address + ": " + count.frames + " frames, " + count.packets + " packets");
+}
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+for program in router.connections():
+    count = router.diagnostics(program.id)
+    print(f"{program.name} at {program.address}: {count.frames} frames, {count.packets} packets")
+```
+
+</TabItem>
+</Tabs>
+
+`disconnect(connection)` ends one connection. The program keeps the last face that it got.

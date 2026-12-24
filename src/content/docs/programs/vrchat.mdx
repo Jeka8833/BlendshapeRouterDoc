@@ -1,0 +1,65 @@
+---
+title: VRChat
+description: What to switch on in VRChat, and what the avatar needs.
+sidebar:
+  order: 2
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Steps>
+
+1. In VRChat open the round menu, **Options**, **OSC**, and switch it on.
+
+2. Put on an avatar with face tracking.
+
+3. In your program:
+
+   <Tabs syncKey="language">
+   <TabItem label="Rust">
+
+   ```rust
+   discover_vrchat(&router, VrchatOptions::new())?;
+   ```
+
+   </TabItem>
+   <TabItem label="C#">
+
+   ```csharp
+   router.DiscoverVrchat(VrchatOptions.Defaults());
+   ```
+
+   </TabItem>
+   <TabItem label="Java">
+
+   ```java
+   router.discoverVrchat(VrchatOptions.defaults());
+   ```
+
+   </TabItem>
+   <TabItem label="Python">
+
+   ```python
+   router.discover_vrchat(VrchatOptions.defaults())
+   ```
+
+   </TabItem>
+   </Tabs>
+
+</Steps>
+
+The event `AvatarChanged` says that the library knows the avatar. From now on its face moves.
+
+## Which avatars work
+
+- Avatars made for **VRCFaceTracking**, with parameters such as `v2/JawOpen` or `FT/v2/JawOpen`.
+- Avatars that use the **eye and face tracking of VRChat itself**. For them look into the settings of the game, **Tracking & IK**: the switches "Disable Eye Look Tracking", "Disable Eye Lid Tracking" and "Disable Face Tracking" must be off.
+
+The library finds out by itself what an avatar has. `outputs(connection)` shows it. An empty list means that this avatar has no face tracking.
+
+## Good to know
+
+- **Close VRCFaceTracking** and other programs that send a face. With two of them the face jumps.
+- **On the same computer.** VRChat on Windows tells about its avatar only to programs on its own computer.
+- **The game can start later or again.** The library finds it every time. A new start is a new connection with a new number.
+- [Hats and other switches of the avatar](/guides/vrchat-parameters/) work over the same connection.

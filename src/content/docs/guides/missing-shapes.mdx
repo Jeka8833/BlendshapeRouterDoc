@@ -1,0 +1,192 @@
+---
+title: Missing and disabled shapes
+description: What happens when an avatar cannot show a movement, and how to switch a movement off.
+sidebar:
+  order: 4
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import Bars from '~/components/Bars.astro';
+import Faces from '~/components/Faces.astro';
+import disabled from '~/data/disabled.json';
+
+Your avatar has no smile, or its smile looks ugly and you have switched it off. What should happen when you smile?
+
+A simple program sends the other shapes and forgets the smile. This library asks another question: **which face that this avatar can make is the closest to yours?**
+
+<Tabs>
+<TabItem label="Smile">
+
+<Faces
+	items={[
+		{ image: 'disabled/smile-you', title: 'You' },
+		{ image: 'disabled/smile-removed', title: 'Just switched off', text: `Difference: ${disabled.smile.removed_mm} mm` },
+		{ image: 'disabled/smile-replaced', title: 'Replaced by the library', text: `Difference: ${disabled.smile.replaced_mm} mm` },
+	]}
+/>
+
+`MouthCornerPull` is off. The library builds the smile from these shapes:
+
+<Bars outputs={disabled.smile.outputs} before="Just switched off" after="Replaced" />
+
+</TabItem>
+<TabItem label="Round lips">
+
+<Faces
+	items={[
+		{ image: 'disabled/round-you', title: 'You' },
+		{ image: 'disabled/round-removed', title: 'Just switched off', text: `Difference: ${disabled.round.removed_mm} mm` },
+		{ image: 'disabled/round-replaced', title: 'Replaced by the library', text: `Difference: ${disabled.round.replaced_mm} mm` },
+	]}
+/>
+
+`LipFunnel` is off. The library builds the round lips from these shapes:
+
+<Bars outputs={disabled.round.outputs} before="Just switched off" after="Replaced" />
+
+</TabItem>
+<TabItem label="Angry nose">
+
+<Faces
+	items={[
+		{ image: 'disabled/snarl-you', title: 'You' },
+		{ image: 'disabled/snarl-removed', title: 'Just switched off', text: `Difference: ${disabled.snarl.removed_mm} mm` },
+		{ image: 'disabled/snarl-replaced', title: 'Replaced by the library', text: `Difference: ${disabled.snarl.replaced_mm} mm` },
+	]}
+/>
+
+`NoseSneer` is off. The library builds the movement from these shapes:
+
+<Bars outputs={disabled.snarl.outputs} before="Just switched off" after="Replaced" />
+
+</TabItem>
+</Tabs>
+
+<Aside type="note" title="What you see here">
+All values were calculated by the library for an avatar that has all other shapes. Orange shows where the avatar differs from you. The difference is an average over all points of the head model. In the table, the mean of the left and the right side.
+</Aside>
+
+## You do not have to do anything
+
+Shapes that an avatar **does not have** are replaced by themselves. The library reads the list of parameters from VRChat, and it knows what the other programs can take.
+
+## Switch a shape off
+
+Sometimes a shape exists but looks bad on an avatar. Switch it off for this connection:
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+let smile = [VrchatOutput::V2MouthCornerPullLeft, VrchatOutput::V2MouthCornerPullRight];
+let config = router.config(connection)?.with_disabled(smile, OutputPart::Whole, DisableMode::Replace);
+router.configure(connection, config)?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+Output[] smile = [Output.VrcV2MouthCornerPullLeft, Output.VrcV2MouthCornerPullRight];
+ConnectionConfig config = router.Config(connection).WithDisabled(smile, OutputPart.Whole, DisableMode.Replace);
+router.Configure(connection, config);
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+List<Output> smile = Arrays.asList(Output.VRC_V2_MOUTH_CORNER_PULL_LEFT, Output.VRC_V2_MOUTH_CORNER_PULL_RIGHT);
+ConnectionConfig config = router.config(connection).withDisabled(smile, OutputPart.WHOLE, DisableMode.REPLACE);
+router.configure(connection, config);
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+smile = [Output.VRC_V2_MOUTH_CORNER_PULL_LEFT, Output.VRC_V2_MOUTH_CORNER_PULL_RIGHT]
+config = router.config(connection).with_disabled(smile, OutputPart.WHOLE, DisableMode.REPLACE)
+router.configure(connection, config)
+```
+
+</TabItem>
+</Tabs>
+
+`connection` is the number of the program, [here is how to get it](/guides/connections/#what-happens). You can do this at any moment, also while the face moves.
+
+| Mode | What you see |
+|---|---|
+| `Replace` | The other shapes imitate the movement, as in the pictures above |
+| `Remove` | The movement disappears |
+
+:::tip
+A new avatar starts with new settings. To keep yours, give them [for every avatar](/guides/avatars/).
+:::
+
+## Only one half
+
+Some parameters go in two directions. `v2/SmileFrownLeft` is a smile above 0 and a frown below 0:
+
+<Faces
+	items={[
+		{ image: 'side/minus', title: '-1', text: 'The lower half' },
+		{ image: 'side/zero', title: '0' },
+		{ image: 'side/plus', title: '1', text: 'The upper half' },
+	]}
+/>
+
+One number cannot show both at once. If a smile and a frown would help to build your face, the library sends the one that brings the avatar nearer to you.
+
+If only the frown looks bad, switch off the lower half. The smile stays:
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+let mouth = [VrchatOutput::V2SmileFrownLeft, VrchatOutput::V2SmileFrownRight];
+let config = router.config(connection)?.with_disabled(mouth, OutputPart::Lower, DisableMode::Replace);
+router.configure(connection, config)?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+Output[] mouth = [Output.VrcV2SmileFrownLeft, Output.VrcV2SmileFrownRight];
+config = router.Config(connection).WithDisabled(mouth, OutputPart.Lower, DisableMode.Replace);
+router.Configure(connection, config);
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+List<Output> mouth = Arrays.asList(Output.VRC_V2_SMILE_FROWN_LEFT, Output.VRC_V2_SMILE_FROWN_RIGHT);
+config = router.config(connection).withDisabled(mouth, OutputPart.LOWER, DisableMode.REPLACE);
+router.configure(connection, config);
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+mouth = [Output.VRC_V2_SMILE_FROWN_LEFT, Output.VRC_V2_SMILE_FROWN_RIGHT]
+config = router.config(connection).with_disabled(mouth, OutputPart.LOWER, DisableMode.REPLACE)
+router.configure(connection, config)
+```
+
+</TabItem>
+</Tabs>
+
+`with_enabled` switches outputs on again.
+
+## What cannot be replaced
+
+Some movements are like no other. Nothing can imitate a closed eye or a wide open jaw. Then the avatar comes as near as it can, and that may be not much.
+
+The look, the head and the pupils are never replaced by shapes.
+
+:::note[Eyelids of VRChat]
+VRChat has one own value for both eyes, `EyesClosedAmount`. The library leaves it out while the avatar has a parameter for each eyelid. Otherwise you could not wink. `with_enabled` sends it anyway.
+:::

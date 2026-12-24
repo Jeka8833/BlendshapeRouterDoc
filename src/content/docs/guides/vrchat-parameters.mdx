@@ -1,0 +1,72 @@
+---
+title: Other VRChat parameters
+description: Read and write any address of VRChat over the connection that is already there.
+sidebar:
+  order: 9
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+A hat, glasses, a glowing tail: avatars have more switches than a face. You can use them over the same connection.
+
+This puts a hat on and then asks the game whether it is there:
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+let hat = "/avatar/parameters/Hat";
+osc_write(&router, connection, &[OscWrite { address: hat.into(), values: vec![OscValue::Bool(true)] }])?;
+// `osc_read` is an `async fn`, it works with every executor:
+let answer = osc_read(&router, connection, hat, Duration::from_secs(1));
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+const string hat = "/avatar/parameters/Hat";
+router.OscWrite(connection, [new OscWrite(hat, [new OscValue.Bool(true)])]);
+await Task.Delay(200);
+OscReadResult answer = await router.OscRead(connection, hat, 1000);
+if (answer.Status == OscReadStatus.Success) Console.WriteLine(answer.Values[0]);
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+String hat = "/avatar/parameters/Hat";
+router.oscWrite(connection, Collections.singletonList(
+        new OscWrite(hat, Collections.singletonList(new OscValue.Bool(true)))));
+Thread.sleep(200);
+OscReadResult answer = router.oscRead(connection, hat, 1000).join();
+if (answer.status == OscReadStatus.SUCCESS) System.out.println(answer.values);
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+import asyncio
+
+
+async def put_on_a_hat() -> None:
+    hat = "/avatar/parameters/Hat"
+    router.osc_write(connection, [OscWrite(hat, [OscValueBool(True)])])
+    await asyncio.sleep(0.2)
+    answer = await router.osc_read(connection, hat, 1000)
+    if answer.status == OscReadStatus.SUCCESS:
+        print(answer.values)
+
+
+asyncio.run(put_on_a_hat())
+```
+
+</TabItem>
+</Tabs>
+
+- **Written does not mean done.** The game answers nothing. Read the value again if it is important.
+- **Which addresses are there?** `osc_nodes(connection)` lists all of them with their types.
+- **The face has priority.** An address that the face uses gives the error `AddressInUse`. [Switch the output off](/guides/missing-shapes/#switch-a-shape-off), then it is yours.
+- `osc_write` checks the address and the type. `osc_write_unchecked` sends whatever you give.

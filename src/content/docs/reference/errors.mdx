@@ -1,0 +1,75 @@
+---
+title: Errors
+description: What every error means and how to catch one.
+sidebar:
+  order: 4
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+A wrong call gives an error at once. Problems of the network come later, as [events](/guides/connections/#what-happens), because no call waits for the network.
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+if let Err(error) = router.submit(face, &[0.5]) { // one number instead of three
+    println!("{:?}: {error}", error.code());
+}
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+try
+{
+    router.Submit(face, [0.5f]); // one number instead of three
+}
+catch (RouterErrorException e)
+{
+    Console.WriteLine($"{e.Error.Code}: {e.Message}");
+}
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+try {
+    router.submit(face, new float[]{0.5f}); // one number instead of three
+} catch (RouterError e) {
+    System.out.println(e.code + ": " + e.getMessage());
+}
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+try:
+    router.submit(face, [0.5])  # one number instead of three
+except RouterErrorException as e:
+    print(e.error.code.name, e.error.message)
+```
+
+</TabItem>
+</Tabs>
+
+Compare the **code** in your program, not the text. Texts can change.
+
+| Code | Usual reason |
+|---|---|
+| `InvalidArgument` | A frame with too many or too few numbers, `NaN`, a value out of range, a wrong address |
+| `InvalidTime` | The frame is older than the last one, or the time comes from another clock. Use `now_ns()` |
+| `NotFound` | There is no such source, connection or output |
+| `Unsupported` | This does not fit, for example a filter for numbers on a rotation |
+| `AddressInUse` | The face already uses this address of VRChat |
+| `AddressMismatch` | Wrong type, or the address cannot be written |
+| `QueueFull` | Too many OSC messages at once |
+| `Network` | For example, another program already uses the port |
+| `Callback` | Your own function gave an error |
+| `Closed` | You called something after `shutdown` |
+| `Internal` | A mistake in the library. Please [report it](https://github.com/Jeka8833/BlendshapeRouter/issues) |
+
+New versions can bring new codes.

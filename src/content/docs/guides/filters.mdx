@@ -1,0 +1,176 @@
+---
+title: Filters and calibration
+description: Remove trembling and correct the range of a tracker, with a chart for every step.
+sidebar:
+  order: 6
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Flow from '~/components/Flow.astro';
+import LineChart from '~/components/LineChart.astro';
+import calm from '~/data/calm.json';
+import calibration from '~/data/calibration.json';
+import curve from '~/data/curve.json';
+import noise from '~/data/noise.json';
+import oneEuro from '~/data/one_euro.json';
+
+No tracker is perfect. Its values tremble, the mouth never closes completely, a smile reaches only 0.6. You can correct this with a **chain** of steps. It works before everything else, for all programs together.
+
+<Flow main={1} steps={['Your value', ['1. Calibration', '2. Filter'], 'All programs']} caption="A chain with two steps. You choose the steps and their order." />
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+// Against trembling, for all shapes
+router.set_chain(Parameter::unified_expressions(), Chain::new().number(NoiseFilter::new(0.02)?))?;
+
+// Two steps, only for the jaw
+let jaw = Chain::new().number(Calibration::new(0.0, 0.1, 0.6)?).number(NoiseFilter::new(0.02)?);
+router.set_chain(&[Parameter::JawOpen], jaw)?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+// Against trembling, for all shapes
+router.SetChain(BlendshapeRouterLibrary.UnifiedExpressions(), [Step.NoiseFilter(0.02)]);
+
+// Two steps, only for the jaw
+router.SetChain([Parameter.JawOpen], [Step.Calibration(0.0, 0.1, 0.6), Step.NoiseFilter(0.02)]);
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+// Against trembling, for all shapes
+router.setChain(BlendshapeRouter.unifiedExpressions(), Collections.singletonList(Step.noiseFilter(0.02)));
+
+// Two steps, only for the jaw
+router.setChain(Collections.singletonList(Parameter.JAW_OPEN),
+        Arrays.asList(Step.calibration(0.0, 0.1, 0.6), Step.noiseFilter(0.02)));
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+# Against trembling, for all shapes
+router.set_chain(unified_expressions(), [Step.noise_filter(0.02)])
+
+# Two steps, only for the jaw
+router.set_chain([Parameter.JAW_OPEN], [Step.calibration(0.0, 0.1, 0.6), Step.noise_filter(0.02)])
+```
+
+</TabItem>
+</Tabs>
+
+A new chain replaces the old one. An empty chain removes it.
+
+## Noise filter: calm, but quick
+
+**Start with this one.** A calm face trembles much less:
+
+<LineChart
+	data={calm}
+	range={[0.1, 0.2]}
+	lines={[
+		{ key: 'tracker', label: 'Tracker', quiet: true },
+		{ key: 'filter', label: 'After noise_filter(0.02)' },
+	]}
+	x="Seconds"
+	y="JawOpen, enlarged"
+	alt="The line of the tracker jumps between 0.12 and 0.18, the filtered line moves only a little"
+	caption={`A calm mouth, enlarged ten times. From frame to frame it moves ${calm.times_less} times less.`}
+/>
+
+And a quick movement passes almost without a delay:
+
+<LineChart
+	data={noise}
+	lines={[
+		{ key: 'tracker', label: 'Tracker', quiet: true },
+		{ key: 'filter', label: 'After noise_filter(0.02)' },
+	]}
+	x="Seconds"
+	y="JawOpen"
+	alt="The mouth opens within a tenth of a second and both lines lie on each other"
+	caption="The mouth opens and closes again. Both lines are almost the same."
+/>
+
+The number is the **threshold**. To find it, hold your face still and look at the values. If they go from 0.12 to 0.18, that is a range of 0.06. Take a third of it: 0.02. A larger number is calmer, but small movements get lost.
+
+It was made for 60 frames per second.
+
+:::note
+In all charts here the tracker is simulated: a known movement with noise. The filters are the real ones.
+:::
+
+## One Euro filter: smooth lines
+
+It smooths a slow movement more than a quick one.
+
+<LineChart
+	data={oneEuro}
+	lines={[
+		{ key: 'tracker', label: 'Tracker', quiet: true },
+		{ key: 'fast', label: 'one_euro(1, 0.5, 1)' },
+		{ key: 'slow', label: 'one_euro(1, 0, 1)' },
+	]}
+	x="Seconds"
+	y="JawOpen"
+	alt="With beta 0 the line is smooth but comes late. With beta 0.5 it follows sooner."
+	caption="The same simulated tracker. Orange is smooth but late."
+/>
+
+| Number | Start with | Change it |
+|---|---|---|
+| `minimum_cutoff` | 1 | Smaller: smoother, but later |
+| `beta` | 0 | Larger: less delay in quick movements |
+| `derivative_cutoff` | 1 | Leave it |
+
+For rotations of the eyes and the head there is the same filter: `rotation_one_euro`.
+
+## Calibration: use the whole range
+
+Look at the numbers of your tracker with a calm face and with the strongest movement. Here a closed mouth gives 0.1 and a wide open one only 0.6:
+
+<LineChart
+	data={calibration}
+	lines={[
+		{ key: 'calibrated', label: 'After calibration(0, 0.1, 0.6)' },
+		{ key: 'straight', label: 'Without', quiet: true },
+	]}
+	x="From the tracker"
+	y="Goes on"
+	alt="Below 0.1 the result is 0, from 0.1 to 0.6 it grows to 1, above it stays 1"
+/>
+
+The three numbers are the smallest value, the calm one and the largest one. The first is only for values that go below 0, such as `HeadPositionX`. For shapes leave it 0.
+
+For rotations: `rotation_calibration(neutral, gain)`. The rotation `neutral` becomes "straight ahead".
+
+## Curve: any form
+
+Straight lines through your own points. This one ignores small values and makes the middle stronger:
+
+<LineChart
+	data={curve}
+	lines={[
+		{ key: 'curve', label: 'After curve([0, 0.1, 0.5, 1], [0, 0, 0.7, 1])' },
+		{ key: 'straight', label: 'Without', quiet: true },
+	]}
+	x="From the tracker"
+	y="Goes on"
+	alt="Below 0.1 the result is 0, at 0.5 it is 0.7, at 1 it is 1"
+/>
+
+## The order matters
+
+- First calibration, then a filter: the usual order.
+- A kind of step can be used several times.
+- Every parameter has its own memory, also when you give one chain to many.
+
+In Rust you can write [your own step](/extend/own-filter/).

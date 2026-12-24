@@ -1,0 +1,77 @@
+---
+title: Only the numbers
+description: Calculate the values for VRChat without network, for programs that send OSC themselves.
+sidebar:
+  order: 10
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Flow from '~/components/Flow.astro';
+
+Your program already talks to VRChat? Then take only the calculation. `VrchatCalculator` has no network and no threads. You give the list of parameters of the avatar and a face, and get the numbers.
+
+<Flow main={1} steps={['Your numbers', 'VrchatCalculator', 'Numbers for the avatar', 'Your own OSC code']} />
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+let calculator = VrchatCalculator::new();
+let jaw = AvatarParameter { address: "/avatar/parameters/v2/JawOpen".into(), value_type: OscType::Float32 };
+calculator.set_avatar(&[jaw], ConnectionConfig::new())?;
+
+let shapes = calculator.add_source(&[Parameter::JawOpen])?;
+let frame = calculator.calculate(shapes, &[0.5])?;
+for (parameter, value) in calculator.parameters().iter().zip(&frame.values) {
+    println!("{} = {value}", parameter.address);
+}
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+using var calculator = new VrchatCalculator();
+calculator.SetAvatar([new AvatarParameter("/avatar/parameters/v2/JawOpen", OscType.Float32)], ConnectionConfig.Defaults());
+
+uint shapes = calculator.AddSource([Parameter.JawOpen]);
+CalculatedParameter[] parameters = calculator.Parameters();
+CalculatedFrame frame = calculator.Calculate(shapes, [0.5f]);
+for (int i = 0; i < parameters.Length; i++) Console.WriteLine($"{parameters[i].Address} = {frame.Values[i]}");
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+VrchatCalculator calculator = new VrchatCalculator();
+calculator.setAvatar(Collections.singletonList(
+        new AvatarParameter("/avatar/parameters/v2/JawOpen", OscType.FLOAT32)), ConnectionConfig.defaults());
+
+int shapes = calculator.addSource(Collections.singletonList(Parameter.JAW_OPEN));
+List<CalculatedParameter> parameters = calculator.parameters();
+CalculatedFrame frame = calculator.calculate(shapes, new float[]{0.5f});
+for (int i = 0; i < parameters.size(); i++) System.out.println(parameters.get(i).address + " = " + frame.values[i]);
+calculator.close();
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+calculator = VrchatCalculator()
+calculator.set_avatar([AvatarParameter("/avatar/parameters/v2/JawOpen", OscType.FLOAT32)], ConnectionConfig.defaults())
+
+shapes = calculator.add_source([Parameter.JAW_OPEN])
+frame = calculator.calculate(shapes, [0.5])
+for parameter, value in zip(calculator.parameters(), frame.values):
+    print(parameter.address, "=", value)
+```
+
+</TabItem>
+</Tabs>
+
+- The values have the same order as `parameters()`. Read this list again after `set_avatar` and `configure`.
+- A bool is 0 or 1.
+- Filters, disabled shapes and modes work as with a `Router`.
+- The small package [only for VRChat](/start/install/#smaller-packages) is enough.

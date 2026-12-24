@@ -1,0 +1,59 @@
+---
+title: All methods
+description: What the Router can do, on one page.
+sidebar:
+  order: 3
+---
+
+Names as in Python, [other languages](/reference/languages/). You can call everything from any thread. Only `shutdown` can wait, at most one second.
+
+## The face
+
+| Method | What it does |
+|---|---|
+| `add_source(parameters)` | Says what a device gives. Returns the number of the source |
+| `submit(source, values)` | Gives a frame |
+| `submit_at(source, time_ns, values)` | Gives a frame with the time of the picture |
+| `clear(parameters)`, `clear_all()` | "No data" |
+| `set_chain(parameters, steps)` | [Filters and calibration](/guides/filters/) |
+| `chain(parameter)` | Reads the chain of a parameter |
+
+## Programs
+
+| Method | What it does |
+|---|---|
+| `discover_vrchat`, `discover_ifacialmocap`, `discover_meowface`, `discover_foxyface` | Looks for programs until `stop_discovery(protocol)` |
+| `connect_vrchat`, `connect_ifacialmocap`, `connect_meowface`, `connect_foxyface`, `connect_livelink`, `connect_babble` | Connects to an address. Returns the number of the connection |
+| `set_connection_filter(filter)` | [May we connect?](/guides/connections/#allow-another-computer) |
+| `connections()` | All connections |
+| `disconnect(connection)` | Ends one. A program that was found is not opened again while it runs |
+
+## One connection
+
+| Method | What it does |
+|---|---|
+| `config(connection)`, `configure(connection, config)` | Reads and changes the settings |
+| `set_avatar_configurator(configurator)` | [Settings for every avatar](/guides/avatars/) |
+| `outputs(connection)` | What is sent now |
+| `start_test(connection, output)`, `stop_test(connection)` | Moves one output by itself |
+| `diagnostics(connection)` | Counters: frames, packets, errors |
+| `osc_nodes`, `osc_read`, `osc_write`, `osc_write_unchecked` | [Any address of VRChat](/guides/vrchat-parameters/) |
+
+## News and the end
+
+| Method | What it does |
+|---|---|
+| `poll_events(maximum)` | [What has happened](/guides/connections/#what-happens). The newest 1024 are kept |
+| `shutdown()` | Stops everything. Later calls give the error `Closed` |
+
+## Without a Router
+
+| Function | What it does |
+|---|---|
+| `now_ns()` | The clock for `submit_at` |
+| `gaze_to_quaternion(x, y)` | [A look as a rotation](/guides/eyes-and-head/#the-look) |
+| `unified_expressions()` | The 88 shapes in the order of VRCFaceTracking |
+| `output_info(output)` | Name and range of an output, and which shapes move it |
+| `poll_log(maximum)`, `set_log_level(level)` | The journal of the library |
+| `version()` | The version |
+| `VrchatCalculator` | [Only the numbers, without network](/guides/without-network/) |

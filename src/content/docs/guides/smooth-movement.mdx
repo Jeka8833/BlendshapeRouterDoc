@@ -1,0 +1,79 @@
+---
+title: Smooth movement
+description: Why the closest face can jump, how the library prevents it, and the three modes.
+sidebar:
+  order: 5
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import LineChart from '~/components/LineChart.astro';
+import smoothing from '~/data/smoothing.json';
+
+When shapes are missing, sometimes two different mixtures are almost equally good. Your face moves a little, and suddenly the other mixture is better. The value **jumps**, although your face moved slowly.
+
+The library lets a value run instead of jump:
+
+<LineChart
+	data={smoothing}
+	lines={[
+		{ key: 'smooth', label: 'Smooth (default)' },
+		{ key: 'exact', label: 'Exact' },
+	]}
+	x="Seconds"
+	y="Value that the avatar gets"
+	alt="With Exact the value jumps from 0 to 0.85 in some frames, with Smooth it goes there in a quarter of a second"
+	caption={`${smoothing.output} of an avatar with ${smoothing.outputs} shapes, while the face slowly changes from one expression to another. Calculated by the library.`}
+/>
+
+## Three modes
+
+| Mode | What it does | When to take it |
+|---|---|---|
+| `Smooth` | The closest face without jumps | Almost always. It is the default |
+| `Exact` | The closest face of every moment, also if a value jumps | Recording, or when exactness is more important than calm |
+| `Graph` | No search. Every value only from its own formula | To compare numbers with another program |
+
+In `Smooth` the face can be a little less exact than in `Exact`.
+
+<Tabs syncKey="language">
+<TabItem label="Rust">
+
+```rust
+let config = router.config(connection)?.with_mode(SolverMode::Exact);
+router.configure(connection, config)?;
+```
+
+</TabItem>
+<TabItem label="C#">
+
+```csharp
+router.Configure(connection, router.Config(connection).WithMode(SolverMode.Exact));
+```
+
+</TabItem>
+<TabItem label="Java">
+
+```java
+router.configure(connection, router.config(connection).withMode(SolverMode.EXACT));
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+router.configure(connection, router.config(connection).with_mode(SolverMode.EXACT))
+```
+
+</TabItem>
+</Tabs>
+
+## Fine tuning
+
+You will rarely need it. `with_smoothing(gain, drift)` has two numbers:
+
+- **`gain`**, 1.5 by default: how many times faster than your face a value may move. From 1.0 to 1.5 is good. Below 1 a blink comes too late.
+- **`drift`**, 2 by default: additional speed per second, so that values arrive when your face stops. From 5 the jumps come back.
+
+:::tip
+This removes jumps that the **search** makes. If your **tracker** trembles, you need [filters](/guides/filters/).
+:::

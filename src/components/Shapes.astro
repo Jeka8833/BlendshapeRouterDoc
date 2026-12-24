@@ -1,0 +1,67 @@
+---
+// The gallery of shapes. All words come from the page.
+import { Image } from 'astro:assets';
+import { face } from './faces';
+
+interface Props {
+	/** `sides`: the shape exists for the left and for the right side. */
+	items: { name: string; text: string; sides?: boolean }[];
+	/** The words for `sides`. */
+	both?: string;
+}
+const { items, both } = Astro.props;
+---
+
+<ul class="shapes not-content">
+	{
+		items.map(({ name, text, sides }) => (
+			<li id={name.toLowerCase()}>
+				<Image src={face(`shapes/${name}`)} alt="" width={220} height={220} />
+				<div>
+					<code>{name}</code>
+					{sides && <small>{both}</small>}
+					<p>{text}</p>
+				</div>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.shapes {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+		gap: 0.75rem;
+		margin-block: 1.25rem;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		overflow: hidden;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.75rem;
+		scroll-margin-top: 5rem;
+	}
+	li :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		background: var(--sl-color-gray-6);
+	}
+	div {
+		padding: 0.6rem 0.75rem 0.75rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		font-size: var(--sl-text-sm);
+		line-height: 1.45;
+	}
+	code {
+		display: block;
+		overflow-wrap: anywhere;
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+	}
+	small {
+		color: var(--sl-color-gray-3);
+	}
+</style>

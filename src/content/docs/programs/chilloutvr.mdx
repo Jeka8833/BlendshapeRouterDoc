@@ -1,0 +1,32 @@
+---
+title: ChilloutVR
+description: What to switch on in ChilloutVR, and how to run it next to VRChat.
+sidebar:
+  order: 3
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+ChilloutVR speaks the same language as VRChat, so the same line finds both games.
+
+<Steps>
+
+1. In ChilloutVR open **Settings**, **OSC**, and switch it on. It is off by default.
+
+2. Does the avatar have a switch for face tracking? Switch it on.
+
+3. In your program call `discover_vrchat`, as for [VRChat](/programs/vrchat/).
+
+</Steps>
+
+The name of the connection begins with `ChilloutVR`, so you can see which game it is.
+
+## Both games at the same time
+
+Both want the network port 9000. The second one starts without OSC and tells it only in its log. Start ChilloutVR with another port:
+
+```text
+--osc-listener-port=9010
+```
+
+The library learns the new port from the game. We have not tried both games at once yet.

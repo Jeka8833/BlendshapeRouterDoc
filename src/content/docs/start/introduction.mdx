@@ -1,0 +1,41 @@
+---
+title: What it does
+description: What BlendshapeRouter is for, what it is not for, and five words to know.
+sidebar:
+  order: 1
+---
+
+import Flow from '~/components/Flow.astro';
+
+A **face tracker** watches a face and gives numbers: the mouth is half open, the left eye is closed. Every program wants these numbers in its own form. VRChat wants one thing, Unreal Engine another.
+
+BlendshapeRouter stands in the middle. You give it the numbers once. It sends them to every program, each in the right form.
+
+<Flow
+	main={1}
+	steps={[
+		['Webcam', 'VR headset', 'iPhone'],
+		'BlendshapeRouter in your program',
+		['VRChat, ChilloutVR', 'Unreal Engine', 'Warudo and similar', 'VRCFaceTracking'],
+	]}
+/>
+
+## Is it for me?
+
+**Yes**, if you write a program that knows a face and should move avatars.
+
+**No**, if you look for a ready program. BlendshapeRouter is a library: it has no window, it does not open a camera and it does not find a face in a picture. That is the work of your program.
+
+## Five words to know
+
+| Word | Meaning |
+|---|---|
+| **Shape** | One movement of the face as a number from 0 to 1. `JawOpen` = 0.5 means "the mouth is half open". Also called *blendshape*. [All shapes with pictures](/reference/shapes/) |
+| **Source** | A device or a tracker that gives shapes |
+| **Frame** | All numbers of a source at one moment. Usually 60 or more frames per second |
+| **Connection** | One program that gets the face |
+| **Output** | One number that a program gets, for example `v2/JawOpen` in VRChat |
+
+## Next
+
+[Install the library](/start/install/), then make [your first face](/start/first-face/): about 20 lines of code.

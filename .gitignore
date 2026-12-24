@@ -1,0 +1,9 @@
+dist/
+.astro/
+node_modules/
+*.log
+.env*
+.wrangler/
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,10 @@
+# One pull request a week with all new versions. Cloudflare Pages builds it, so a broken update is seen before it is merged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      all:
+        patterns: ["*"]

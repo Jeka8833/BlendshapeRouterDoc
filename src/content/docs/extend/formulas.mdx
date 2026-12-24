@@ -1,0 +1,55 @@
+---
+title: Formulas
+description: The format of the formula files for your own protocol.
+sidebar:
+  order: 3
+---
+
+A formula file says what a program receives and how it is made from the face.
+
+```toml
+format = 1                 # the version of this format
+enum = "MyOutput"          # the name of the enum in Rust
+prefix = "My"
+about = "Outputs of my program."
+
+[helpers]                  # parts that you need several times
+Smile = "(MouthCornerPullLeft + MouthCornerPullRight) / 2"
+
+[outputs]
+MouthOpen = { number = 10000, name = "mouth_open", formula = "max(0, JawOpen - MouthClosed)" }
+MouthX = { number = 10001, formula = "MouthUpperRight - MouthUpperLeft", range = [-1, 1] }
+SmileValue = { number = 10002, formula = "Smile" }
+Head = { number = 10003, formula = ["angle(HeadRotation, YXZ, Y)", "angle(HeadRotation, YXZ, X)"], range = ["-pi", "pi"] }
+```
+
+## An output
+
+| Field | Meaning |
+|---|---|
+| `number` | A number that never changes. Your own ones begin at 10000 |
+| `name` | The name in the protocol. Without it the name in the enum |
+| `formula` | One formula, or a list if the output sends several numbers |
+| `range` | The smallest and the largest value. Without it 0 to 1. The build checks it |
+
+## What a formula can use
+
+- Numbers, `pi`, `+`, `-`, `*`, `/` and brackets
+- `min(a, b)`, `max(a, b)`, `pow(base, exponent)`
+- `select(a > b, x, y)`: `x` if it is true, otherwise `y`
+- Your helpers from the same file
+- These names:
+
+| Name | Range | Meaning |
+|---|---|---|
+| [All shapes](/reference/shapes/), `EyeClosedLeft`, `EyeClosedRight` | 0 to 1 | |
+| `GazeLeftX`, `GazeLeftY`, `GazeRightX`, `GazeRightY` | -1 to 1 | The look. + is right and up, 1 is 30 degrees |
+| `HeadYaw`, `HeadPitch`, `HeadRoll` | -1 to 1 | Angles of the head |
+| `HeadPositionX`, `HeadPositionY`, `HeadPositionZ` | -1 to 1 | |
+| `PupilDiameterLeft`, `PupilDiameterRight` | 0 to 1 | Centimetres, 0 is "no data" |
+| `PupilDilation` | 0 to 1 | Between the smallest and the largest pupil that was seen |
+| `angle(rotation, order, axis)` | radians | An Euler angle of `HeadRotation`, `EyeRotationLeft` or `EyeRotationRight`. The order as in SciPy: `YXZ` turns with the head, `zxy` around fixed axes |
+
+## Which outputs can replace others?
+
+Only simple ones take part in the [search for the closest face](/guides/missing-shapes/): sums and differences of shapes, also with factors. An output with `max`, `min`, `pow` or `select`, and everything about the look and the head, is calculated only by its formula.
