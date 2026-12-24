@@ -1,6 +1,6 @@
 # Website of BlendshapeRouter
 
-The documentation for people. The library itself: <https://github.com/Jeka8833/BlendshapeRouter>. Built with [Starlight](https://starlight.astro.build/), hosted on Cloudflare Pages.
+The documentation for people. The library itself: <https://github.com/Jeka8833/BlendshapeRouter>. Built with [Starlight](https://starlight.astro.build/), hosted on Cloudflare Workers.
 
 ## Work on it
 
@@ -31,19 +31,21 @@ The components contain no words, everything is in the pages and in `astro.config
 
 Pages can be translated one after another. The buttons of the site itself are already translated by Starlight.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-Create it once: Workers & Pages, Create, Pages, connect this repository.
+Create it once: in Workers & Pages create a Worker from this repository. Its settings are in Settings, Build.
 
 | Setting | Value |
 |---|---|
 | Production branch | `main` |
-| Framework preset | Astro |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
+
+`wrangler.jsonc` tells Wrangler, the program of Cloudflare that publishes the site, to upload the ready files of `dist`. Its `name` must be the same as the name of the Worker. Do not delete this file: without it Wrangler adds the Cloudflare adapter
+of Astro by itself and builds again, and that build fails. The site has only ready files, so it does not need the adapter.
 
 The version of Node comes from `.node-version`. It is 24 and not newer on purpose: since version 25 Node needs the system library `libatomic`, and the documentation of Cloudflare does not say whether the build machine has it. A push to `main` updates
-the site, every other branch gets its own preview. After the first deployment write the address of the site into `astro.config.mjs`, `site`.
+the site. Every other branch gets its own preview if preview builds are enabled in Settings, Build, Branch control. After the first deployment write the address of the site into `astro.config.mjs`, `site`.
 
 ## Updates
 

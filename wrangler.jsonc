@@ -1,0 +1,11 @@
+// How Cloudflare publishes the site: only the ready files of dist/, no code on the server.
+// Keep this file. Without it `wrangler deploy` adds the Cloudflare adapter by itself, and then the build fails.
+{
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	"name": "blendshaperouterdoc", // the name of the Worker in the Cloudflare dashboard, they must be the same
+	"compatibility_date": "2026-12-24",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page" // unknown addresses show dist/404.html
+	}
+}
