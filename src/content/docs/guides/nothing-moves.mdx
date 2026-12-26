@@ -64,13 +64,13 @@ Go through these steps from the top. Each one tells where the problem is.
 |---|---|
 | The wrong eye closes | [Left is your own left](/guides/input/#left-is-your-own-left) |
 | Eyes are closed when they should be open | [Eyelids](/guides/eyes-and-head/#eyelids): 1 is closed |
-| In VRChat the eyes stare and never blink | [No data for the eyes](/guides/eyes-and-head/#no-data-for-the-eyes) is not the same as 0 |
-| The head turns to the wrong side | [The head](/guides/eyes-and-head/#the-head) |
+| In VRChat the eyes stare and never blink | [No data about the eyes](/guides/eyes-and-head/#without-data-about-the-eyes) is not the same as 0 |
+| The head turns to the wrong side | [Rotation of the head](/guides/eyes-and-head/#rotation-of-the-head) |
 | The face trembles | [Filters](/guides/filters/) |
 | The mouth never closes | [Calibration](/guides/filters/#calibration-use-the-whole-range) |
-| The face jumps between two expressions | Two programs send at the same time, for example VRCFaceTracking. Stop one |
+| The face suddenly changes from one expression to another | Two programs send at the same time, for example VRCFaceTracking. Stop one |
 | Only the head moves in Warudo | [Warudo](/programs/warudo/): one setting is different there |
 
 ## The journal
 
-For details there is `poll_log`. At the start it has only errors and warnings, `set_log_level` shows more. In Rust the library writes to the usual crate `log`.
+For details there is `poll_log`. At the start it has only errors and warnings, `set_log_level` shows more. In Rust the library writes to the usual package `log`.

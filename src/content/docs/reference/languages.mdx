@@ -20,9 +20,9 @@ The library is the same in all languages. Only the names follow the habits of ea
 ## Rust
 
 - Every protocol has its own enum of outputs: `VrchatOutput`, `LivelinkOutput` and so on.
-- Times are `Timestamp` and `Duration`.
+- The library uses the types `Timestamp` and `Duration` for time.
 - `with_smoothing` gives a `Result`, because it checks the numbers. `with_frame_rate` takes a pair: `(60, 1)`.
-- The journal goes to the crate `log`.
+- The library writes the journal with the package `log`.
 - Dropping the `Router` stops everything, as `shutdown` does.
 - Only here you can write [your own filter](/extend/own-filter/) and [your own protocol](/extend/own-protocol/).
 

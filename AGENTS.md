@@ -4,6 +4,7 @@ Documentation for people. `README.md` has the commands, the structure and how to
 
 - **Simple English, short sentences, a picture before a long text.** The reader may know nothing about face tracking. Explain a word when it comes for the first time.
 - English pages are the source. Do not translate before the owner asks.
+- **Readers translate the pages with the browser.** A short label has no sentence around it, so take words with one meaning: "Size of the pupils" and not "Pupils", "package" and not "crate". No `translate="no"` inside of a sentence, see `src/middleware.ts`.
 - **No words inside of components.** They come from the page, otherwise they cannot be translated.
 - Pictures of faces and the numbers in `src/data` come from the real library. Do not draw or invent them, and do not change them by hand.
 - Every fact and every name must be checked in the repository of the library, not taken from memory. Say plainly what was not tried in the real program.

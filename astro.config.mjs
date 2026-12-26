@@ -27,7 +27,7 @@ export default defineConfig({
 				group('Guides', 'guides'),
 				group('Programs', 'programs'),
 				group('Your own parts (Rust)', 'extend'),
-				group('Reference', 'reference'),
+				group('Reference guide', 'reference'),
 			],
 			plugins: [
 				starlightLinksValidator({

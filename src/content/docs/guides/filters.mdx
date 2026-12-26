@@ -16,7 +16,7 @@ import oneEuro from '~/data/one_euro.json';
 
 No tracker is perfect. Its values tremble, the mouth never closes completely, a smile reaches only 0.6. You can correct this with a **chain** of steps. It works before everything else, for all programs together.
 
-<Flow main={1} steps={['Your value', ['1. Calibration', '2. Filter'], 'All programs']} caption="A chain with two steps. You choose the steps and their order." />
+<Flow main={1} steps={['Value from the tracker', ['1. Calibration', '2. Filter'], 'All programs']} caption="A chain with two steps. You choose the steps and their order." />
 
 <Tabs syncKey="language">
 <TabItem label="Rust">
@@ -141,10 +141,10 @@ Look at the numbers of your tracker with a calm face and with the strongest move
 	data={calibration}
 	lines={[
 		{ key: 'calibrated', label: 'After calibration(0, 0.1, 0.6)' },
-		{ key: 'straight', label: 'Without', quiet: true },
+		{ key: 'straight', label: 'Unchanged', quiet: true },
 	]}
 	x="From the tracker"
-	y="Goes on"
+	y="Result"
 	alt="Below 0.1 the result is 0, from 0.1 to 0.6 it grows to 1, above it stays 1"
 />
 
@@ -160,10 +160,10 @@ Straight lines through your own points. This one ignores small values and makes 
 	data={curve}
 	lines={[
 		{ key: 'curve', label: 'After curve([0, 0.1, 0.5, 1], [0, 0, 0.7, 1])' },
-		{ key: 'straight', label: 'Without', quiet: true },
+		{ key: 'straight', label: 'Unchanged', quiet: true },
 	]}
 	x="From the tracker"
-	y="Goes on"
+	y="Result"
 	alt="Below 0.1 the result is 0, at 0.5 it is 0.7, at 1 it is 1"
 />
 

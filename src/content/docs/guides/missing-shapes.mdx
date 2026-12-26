@@ -1,5 +1,5 @@
 ---
-title: Missing and disabled shapes
+title: Missing and turned-off shapes
 description: What happens when an avatar cannot show a movement, and how to switch a movement off.
 sidebar:
   order: 4
@@ -20,14 +20,14 @@ A simple program sends the other shapes and forgets the smile. This library asks
 <Faces
 	items={[
 		{ image: 'disabled/smile-you', title: 'You' },
-		{ image: 'disabled/smile-removed', title: 'Just switched off', text: `Difference: ${disabled.smile.removed_mm} mm` },
+		{ image: 'disabled/smile-removed', title: 'Switched off, not replaced', text: `Difference: ${disabled.smile.removed_mm} mm` },
 		{ image: 'disabled/smile-replaced', title: 'Replaced by the library', text: `Difference: ${disabled.smile.replaced_mm} mm` },
 	]}
 />
 
 `MouthCornerPull` is off. The library builds the smile from these shapes:
 
-<Bars outputs={disabled.smile.outputs} before="Just switched off" after="Replaced" />
+<Bars outputs={disabled.smile.outputs} before="Not replaced" after="Replaced" />
 
 </TabItem>
 <TabItem label="Round lips">
@@ -35,14 +35,14 @@ A simple program sends the other shapes and forgets the smile. This library asks
 <Faces
 	items={[
 		{ image: 'disabled/round-you', title: 'You' },
-		{ image: 'disabled/round-removed', title: 'Just switched off', text: `Difference: ${disabled.round.removed_mm} mm` },
+		{ image: 'disabled/round-removed', title: 'Switched off, not replaced', text: `Difference: ${disabled.round.removed_mm} mm` },
 		{ image: 'disabled/round-replaced', title: 'Replaced by the library', text: `Difference: ${disabled.round.replaced_mm} mm` },
 	]}
 />
 
 `LipFunnel` is off. The library builds the round lips from these shapes:
 
-<Bars outputs={disabled.round.outputs} before="Just switched off" after="Replaced" />
+<Bars outputs={disabled.round.outputs} before="Not replaced" after="Replaced" />
 
 </TabItem>
 <TabItem label="Angry nose">
@@ -50,14 +50,14 @@ A simple program sends the other shapes and forgets the smile. This library asks
 <Faces
 	items={[
 		{ image: 'disabled/snarl-you', title: 'You' },
-		{ image: 'disabled/snarl-removed', title: 'Just switched off', text: `Difference: ${disabled.snarl.removed_mm} mm` },
+		{ image: 'disabled/snarl-removed', title: 'Switched off, not replaced', text: `Difference: ${disabled.snarl.removed_mm} mm` },
 		{ image: 'disabled/snarl-replaced', title: 'Replaced by the library', text: `Difference: ${disabled.snarl.replaced_mm} mm` },
 	]}
 />
 
 `NoseSneer` is off. The library builds the movement from these shapes:
 
-<Bars outputs={disabled.snarl.outputs} before="Just switched off" after="Replaced" />
+<Bars outputs={disabled.snarl.outputs} before="Not replaced" after="Replaced" />
 
 </TabItem>
 </Tabs>
@@ -185,8 +185,8 @@ router.configure(connection, config)
 
 Some movements are like no other. Nothing can imitate a closed eye or a wide open jaw. Then the avatar comes as near as it can, and that may be not much.
 
-The look, the head and the pupils are never replaced by shapes.
+The direction of the eyes, the head and the pupils are never replaced by shapes.
 
 :::note[Eyelids of VRChat]
-VRChat has one own value for both eyes, `EyesClosedAmount`. The library leaves it out while the avatar has a parameter for each eyelid. Otherwise you could not wink. `with_enabled` sends it anyway. It is also left out while you give [no data for the eyes](/guides/eyes-and-head/#no-data-for-the-eyes).
+VRChat has one own value for both eyes, `EyesClosedAmount`. The library leaves it out while the avatar has a parameter for each eyelid. Otherwise you could not wink. `with_enabled` sends it anyway. It is also left out while you give [no data for the eyes](/guides/eyes-and-head/#without-data-about-the-eyes).
 :::

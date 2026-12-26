@@ -1,39 +1,64 @@
 ---
 title: Smooth movement
-description: Why the closest face can jump, how the library prevents it, and the three modes.
+description: The three modes Smooth, Exact and Graph side by side. Why an avatar can jump, and how to change this.
 sidebar:
   order: 5
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import LineChart from '~/components/LineChart.astro';
+import Motion from '~/components/Motion.astro';
+import blink from '~/data/blink.json';
 import smoothing from '~/data/smoothing.json';
 
-When shapes are missing, sometimes two different mixtures are almost equally good. Your face moves a little, and suddenly the other mixture is better. The value **jumps**, although your face moved slowly.
+**You do not have to do anything here.** The library can move an avatar in three ways, the modes `Smooth`, `Exact` and `Graph`. `Smooth` is on from the start, and it is the right one for almost everybody. Two examples show why.
 
-The library lets a value run instead of jump:
+## Example 1: a sad mouth becomes a smile
 
-<LineChart
-	data={smoothing}
-	lines={[
-		{ key: 'smooth', label: 'Smooth (default)' },
-		{ key: 'exact', label: 'Exact' },
+You move your mouth slowly. Look at the three avatars:
+
+<Motion
+	pictures={61}
+	still={21}
+	seconds={3}
+	items={[
+		{ image: 'modes/mouth-you', title: 'You', text: 'Your mouth moves slowly' },
+		{ image: 'modes/mouth-smooth', name: 'Smooth', text: 'Moves softly, like you' },
+		{ image: 'modes/mouth-exact', name: 'Exact', text: 'Suddenly changes from sad to smiling', mark: { text: 'Sudden change', picture: 21 } },
+		{ image: 'modes/mouth-graph', name: 'Graph', text: 'Moves softly, like you' },
 	]}
-	x="Seconds"
-	y="Value that the avatar gets"
-	alt="With Exact the value jumps from 0 to almost 0.9 within some frames, with Smooth it goes there in a third of a second"
-	caption={`${smoothing.output} of an avatar with ${smoothing.outputs} shapes, while the face slowly changes from one expression to another. Calculated by the library.`}
+	play="Play the movement"
+	stop="Stop the movement"
 />
 
-## Three modes
+## Example 2: the avatar has no shape for a smile
 
-| Mode | What it does | When to take it |
-|---|---|---|
-| `Smooth` | The closest face without jumps | Almost always. It is the default |
-| `Exact` | The closest face of every moment, also if a value jumps | Recording, or when exactness is more important than calm |
-| `Graph` | No search. Every value only from its own formula | To compare numbers with another program |
+You smile. The avatar has other shapes of the mouth, but no smile:
 
-In `Smooth` the face can be a little less exact than in `Exact`.
+<Motion
+	pictures={61}
+	still={60}
+	seconds={3}
+	items={[
+		{ image: 'modes/smile-you', title: 'You', text: 'You smile' },
+		{ image: 'modes/smile-replaced', name: 'Smooth', text: 'Replaces the smile with other shapes' },
+		{ image: 'modes/smile-replaced', name: 'Exact', text: 'Replaces the smile with other shapes' },
+		{ image: 'modes/smile-graph', name: 'Graph', text: 'Does not move' },
+	]}
+	play="Play the movement"
+	stop="Stop the movement"
+	caption="All faces in both examples were calculated by the library. They are shown a little slower than in reality."
+/>
+
+## Which mode is the right one?
+
+| Mode | Moves softly | Replaces missing shapes | When to use it |
+|---|---|---|---|
+| `Smooth` | yes | yes | Almost always. It is the default |
+| `Exact` | no, it can jump | yes | For a recording, or when exactness is more important than calm |
+| `Graph` | yes | no | To compare the numbers with another program |
+
+This is how you choose another mode:
 
 <Tabs syncKey="language">
 <TabItem label="Rust">
@@ -67,13 +92,61 @@ router.configure(connection, router.config(connection).with_mode(SolverMode.EXAC
 </TabItem>
 </Tabs>
 
+## Why does the face jump in the mode `Exact`?
+
+The avatar in example 1 has [one number for the corner of the mouth](/guides/missing-shapes/#only-one-half): -1 is a sad mouth, 1 is a smile. In the middle of the movement your mouth is a little of both, but one number can show only one of them.
+
+- `Exact` takes the one that moves the face more. First this is the sad mouth, then the smile. In this moment the number changes from {smoothing.jump[0].toFixed(2)} to {smoothing.jump[1].toFixed(2)} at once.
+- `Smooth` goes the same way step by step. It needs less than half a second.
+- `Graph` does not search for the closest face. It only calculates this number: smile minus sad mouth.
+
+The same can happen when a shape is missing. Sometimes two mixtures of other shapes are almost equally good, and `Exact` suddenly changes from one to the other.
+
 ## Fine tuning
 
-You will rarely need it. `with_smoothing(gain, drift)` has two numbers, only for the mode `Smooth`:
+You will rarely need it. `with_smoothing(gain, drift)` changes two numbers of the mode `Smooth`. The default is `with_smoothing(1.5, 2)`.
 
-- **`gain`**, 1.5 by default: how many times faster than your quickest shape a value may move. From 1.0 to 1.5 is good. Below 1 a blink comes too late.
-- **`drift`**, 2 by default: additional speed per second, so that values arrive when your face stops. It must be above 0. A larger number is quicker, but the jumps come back: with 5 the value in the chart needs less than half of the time, with 10 it is as quick as with `Exact`.
+### `drift`: how quickly the avatar follows you
+
+This is the mouth of example 1, from -1 (sad) to 1 (smile):
+
+<LineChart
+	data={smoothing}
+	range={[-1, 1]}
+	lines={[
+		{ key: 'smooth', label: 'with_smoothing(1.5, 2), the default' },
+		{ key: 'exact', label: 'Without smoothing' },
+		{ key: 'drift_half', label: 'with_smoothing(1.5, 0.5)', quiet: true },
+	]}
+	x="Seconds"
+	y="Number for the corner of the mouth"
+	alt="Without smoothing the value jumps from -0.8 to 0.3. By default it arrives in less than half a second, with a drift of 0.5 it needs one second."
+/>
+
+`drift` is the speed that a value may always have, even if your face does not move. 2 means: from -1 to 1 in one second.
+
+A smaller number is calmer, but the avatar smiles later than you. A larger number is quicker, but it looks more like a jump again. The number must be above 0.
+
+### `gain`: quick movements, for example a blink
+
+A blink is the quickest movement of a face:
+
+<LineChart
+	data={blink}
+	lines={[
+		{ key: 'gain_default', label: 'with_smoothing(1.5, 2), the default' },
+		{ key: 'gain_half', label: 'with_smoothing(0.5, 2)', quiet: true },
+	]}
+	x="Seconds"
+	y="From an open eye (0) to a closed one (1)"
+	alt="By default the eye closes completely and opens again. With a gain of 0.5 it closes only to 0.8 and opens later."
+	caption="The blue line is exactly the blink of the person. Calculated by the library."
+/>
+
+`gain` compares a value with the quickest shape of your face. 1.5 means that a value may be one and a half times as fast.
+
+Take a number from 1 to 1.5. Below 1 the avatar is slower than you: here the eye does not close completely and opens too late.
 
 :::tip
-This removes jumps that the **search** makes. If your **tracker** trembles, you need [filters](/guides/filters/).
+This page is about jumps that the **library** makes when it looks for the closest face. If the numbers of your **tracker** tremble, you need [filters](/guides/filters/).
 :::

@@ -16,7 +16,7 @@ npm run preview   # shows dist/
 | Pages | `src/content/docs`, one `.md` or `.mdx` file for a page |
 | Menu | The groups are in `astro.config.mjs`. The pages of a group are the files of its folder, their order is `sidebar.order` in the first lines |
 | Title, links, address of the site | `astro.config.mjs` |
-| Pictures and charts as parts of a page | `src/components`: `Faces`, `Flow`, `LineChart`, `Bars`, `Shapes` |
+| Pictures and charts as parts of a page | `src/components`: `Faces`, `Flow`, `LineChart`, `Motion`, `Bars`, `Shapes` |
 | Pictures of faces, numbers of the charts | `src/assets/faces`, `src/data`. They are calculated by the library, do not change them by hand |
 | Files that are copied as they are | `public` |
 

@@ -40,7 +40,7 @@ Names as in Python, [other languages](/reference/languages/). You can call every
 | `diagnostics(connection)` | Counters: `frames`, `skipped_frames`, `packets`, `send_errors`, `solver_failures` |
 | `osc_nodes`, `osc_read`, `osc_write`, `osc_write_unchecked` | [Any address of VRChat](/guides/vrchat-parameters/) |
 
-## News and the end
+## Events and shutdown
 
 | Method | What it does |
 |---|---|
@@ -52,9 +52,9 @@ Names as in Python, [other languages](/reference/languages/). You can call every
 | Function | What it does |
 |---|---|
 | `now_ns()` | The clock for `submit_at` |
-| `gaze_to_quaternion(x, y)` | [A look as a rotation](/guides/eyes-and-head/#the-look) |
+| `gaze_to_quaternion(x, y)` | [The direction of the eyes as a rotation](/guides/eyes-and-head/#where-the-eyes-look) |
 | `unified_expressions()` | The 88 shapes in the order of VRCFaceTracking |
 | `output_info(output)` | Name and range of an output, and which shapes move it |
-| `poll_log(maximum)`, `set_log_level(level)` | The journal of the library. At the start only errors and warnings. Not in Rust: there it goes to the crate `log` |
+| `poll_log(maximum)`, `set_log_level(level)` | The journal of the library. At the start only errors and warnings. In Rust the library writes to the package `log` instead |
 | `version()` | The version |
 | `VrchatCalculator` | [Only the numbers, without network](/guides/without-network/) |

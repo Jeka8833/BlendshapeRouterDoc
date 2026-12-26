@@ -8,9 +8,9 @@ sidebar:
 import { Steps } from '@astrojs/starlight/components';
 import Flow from '~/components/Flow.astro';
 
-You say **which numbers** your program wants and **how to write them**. The library does the rest: the closest face, smoothing, disabled shapes, repeats and the thread.
+You say **which numbers** your program wants and **how to write them**. The library does the rest: it searches for the closest face, smooths the values, replaces disabled shapes and repeats messages in its own thread.
 
-<Flow main={1} steps={['The face', 'Your formulas', 'The library: closest face, smoothing, repeats', 'Your code writes the packet']} />
+<Flow main={1} steps={['The face', 'Your formulas', 'The library: search for the closest face, smoothing, repeats', 'Your code writes the packet']} />
 
 The complete program has about 80 lines: [`own_protocol.rs`](https://github.com/Jeka8833/BlendshapeRouter/blob/main/examples/rust/src/bin/own_protocol.rs). These are its parts:
 
@@ -39,7 +39,7 @@ The complete program has about 80 lines: [`own_protocol.rs`](https://github.com/
    }
    ```
 
-   It needs these two crates:
+   It needs these two packages:
 
    ```sh
    cargo add blendshape-router-core
@@ -84,7 +84,7 @@ The complete program has about 80 lines: [`own_protocol.rs`](https://github.com/
 
 UDP can lose messages, so the library repeats them. Choose what fits your program:
 
-| `Delivery` | What is in a packet | When it is sent |
+| `Delivery` | What a network packet contains | When it is sent |
 |---|---|---|
 | `Snapshot` | all values | when something has changed, 3 times more after that, then every 250 ms |
 | `EveryFrame` | all values and the time | for every frame, and every 250 ms without frames |

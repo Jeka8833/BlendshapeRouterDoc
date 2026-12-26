@@ -10,7 +10,7 @@ tableOfContents:
 import { LinkCard } from '@astrojs/starlight/components';
 import Shapes from '~/components/Shapes.astro';
 
-The library knows 88 shapes of the face, and also the eyelids and the look. Every picture shows a shape at 1, the whole movement. Orange is the part that moves. Shapes with two sides are shown with both: `BrowInnerUp` means `BrowInnerUpLeft` and `BrowInnerUpRight`.
+The library knows 88 shapes of the face, and also the eyelids and the direction of the eyes. Every picture shows a shape at 1, the whole movement. Orange is the part that moves. Shapes with two sides are shown with both: `BrowInnerUp` means `BrowInnerUpLeft` and `BrowInnerUpRight`.
 
 <LinkCard
 	title="Move them yourself"
@@ -27,7 +27,7 @@ Left and right are the sides of the person, so in the pictures they are the othe
 	items={[
 		{ name: 'EyeClosed', sides: true, text: 'The eye closes' },
 		{ name: 'EyeWide', sides: true, text: 'The eye opens more than usual' },
-		{ name: 'EyeSquint', sides: true, text: 'The lids come together, as in bright light' },
+		{ name: 'EyeSquint', sides: true, text: 'The eyelids come together, as in bright light' },
 		{ name: 'EyeLookUp', sides: true, text: 'The eye looks up' },
 		{ name: 'EyeLookDown', sides: true, text: 'The eye looks down' },
 		{ name: 'EyeLookIn', sides: true, text: 'The eye looks to the nose' },
@@ -35,7 +35,7 @@ Left and right are the sides of the person, so in the pictures they are the othe
 	]}
 />
 
-`EyeLook` is one of two ways to give the look, [here is the other one](/guides/eyes-and-head/#the-look).
+`EyeLook` is one of two ways to give the direction of the eyes, [here is the other one](/guides/eyes-and-head/#where-the-eyes-look).
 
 ## Brows
 

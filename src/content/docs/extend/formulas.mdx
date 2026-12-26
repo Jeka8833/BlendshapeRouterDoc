@@ -44,7 +44,7 @@ Head = { number = 10003, formula = ["angle(HeadRotation, YXZ, Y)", "angle(HeadRo
 | Name | Range | Meaning |
 |---|---|---|
 | [All shapes](/reference/shapes/), `EyeClosedLeft`, `EyeClosedRight` | 0 to 1 | |
-| `GazeLeftX`, `GazeLeftY`, `GazeRightX`, `GazeRightY` | -1 to 1 | The look. + is right and up, 1 is 30 degrees |
+| `GazeLeftX`, `GazeLeftY`, `GazeRightX`, `GazeRightY` | -1 to 1 | Where the eye looks. + is right and up, 1 is 30 degrees |
 | `HeadYaw`, `HeadPitch`, `HeadRoll` | -1 to 1 | Angles of the head, 1 is 90 degrees. + is a turn to the own right, down, and a tilt to the own left |
 | `HeadPositionX`, `HeadPositionY`, `HeadPositionZ` | -1 to 1 | |
 | `PupilDiameterLeft`, `PupilDiameterRight` | 0 to 1 | Centimetres, 0 is "no data" |
@@ -53,4 +53,4 @@ Head = { number = 10003, formula = ["angle(HeadRotation, YXZ, Y)", "angle(HeadRo
 
 ## Which outputs can replace others?
 
-Only simple ones take part in the [search for the closest face](/guides/missing-shapes/): sums and differences of shapes, also with factors. An output with `max`, `min`, `pow` or `select`, an output of several numbers, and everything about the look, the head and the pupils is calculated only by its formula.
+Only simple ones take part in the [search for the closest face](/guides/missing-shapes/): sums and differences of shapes, also with factors. An output with `max`, `min`, `pow` or `select`, an output of several numbers, and everything about the direction of the eyes, the head and the pupils is calculated only by its formula.

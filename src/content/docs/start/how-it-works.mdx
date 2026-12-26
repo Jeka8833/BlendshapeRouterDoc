@@ -22,9 +22,9 @@ Every number is one movement, a **shape**. 0 means that nothing happens, 1 is th
 	]}
 />
 
-The library knows the 88 shapes of the standard [Unified Expressions](https://docs.vrcft.io/docs/tutorial-avatars/tutorial-avatars-extras/unified-blendshapes), and also the eyelids, the look, the pupils and the head. You give the ones that you have. The others stay 0. [Look at all shapes](/reference/shapes/).
+The library knows the 88 shapes of the standard [Unified Expressions](https://docs.vrcft.io/docs/tutorial-avatars/tutorial-avatars-extras/unified-blendshapes), and also the eyelids, the direction of the eyes, the pupils and the head. You give the ones that you have. The others stay 0. [Look at all shapes](/reference/shapes/).
 
-## The way of a frame
+## What happens to your numbers
 
 <Flow
 	main={2}
@@ -62,8 +62,8 @@ The library has a 3D model of a head inside. It knows how each shape moves the s
 - It sends to several programs at the same time.
 - It repeats values, so a lost message does not matter.
 
-## What stays your work
+## What your program must do
 
 - Finding the face in the picture of the camera.
 - Saving the settings of your users.
-- Showing messages. The library writes nothing on the screen: [ask it for events](/guides/connections/#what-happens).
+- Showing messages. The library writes nothing on the screen: [ask it what has happened](/guides/connections/#what-happens).

@@ -1,6 +1,6 @@
 ---
 title: Eyes and head
-description: Eyelids, the look, pupils and the rotation of the head, with a picture for every direction.
+description: Eyelids, the direction of the eyes, pupils and the rotation of the head, with a picture for every direction.
 sidebar:
   order: 2
 ---
@@ -23,7 +23,7 @@ import Faces from '~/components/Faces.astro';
 
 Your tracker says how far the eye is **open**? Then give `1 - openness`.
 
-## The look
+## Where the eyes look
 
 Two numbers from -1 to 1 are enough: `x` to the own right, `y` up. 1 is 30 degrees. A number outside of this range is an error.
 
@@ -81,28 +81,28 @@ router.submit(eyes, one + one)
 </TabItem>
 </Tabs>
 
-A tracker that gives the look as eight shapes (`EyeLookUpLeft`, `EyeLookInRight` and so on) can give these instead. Give only one of the two ways. If you give both, the rotation counts.
+A tracker that gives the direction of the eyes as eight shapes (`EyeLookUpLeft`, `EyeLookInRight` and so on) can give these instead. Give only one of the two ways. If you give both, the rotation counts.
 
-## No data for the eyes
+## Without data about the eyes
 
 Your tracker sees only the mouth? Then leave the eyes out of your source, do not give 0. 0 is data and means "the eye is open and looks straight".
 
 This is important for avatars that use the eye tracking of VRChat itself. Without data the library sends nothing for the eyes, and VRChat blinks and looks around by itself. If the eyes had data before and you call [`clear`](/guides/input/#a-device-is-lost), VRChat starts with that after 10 seconds.
 
-## Pupils
+## Size of the pupils
 
 `PupilDiameterLeft` and `PupilDiameterRight` are in **centimetres**: a pupil of 4 mm is 0.4. The number 0 means "no data".
 
-## The head
+## Rotation of the head
 
 `HeadRotation` is a quaternion too. These are the positive directions:
 
 <Faces
 	items={[
 		{ image: 'head/straight', title: 'Straight', text: 'x, y, z = 0 and w = 1' },
-		{ image: 'head/x', title: 'Around X', text: 'The person looks down' },
-		{ image: 'head/y', title: 'Around Y', text: 'The person turns to the own right' },
-		{ image: 'head/z', title: 'Around Z', text: 'The head tilts to the own left shoulder' },
+		{ image: 'head/x', title: 'Rotation around X', text: 'The person looks down' },
+		{ image: 'head/y', title: 'Rotation around Y', text: 'The person turns to the own right' },
+		{ image: 'head/z', title: 'Rotation around Z', text: 'The head tilts to the own left shoulder' },
 	]}
 	caption="X points to the own right, Y up, Z forward, out of the face."
 />
