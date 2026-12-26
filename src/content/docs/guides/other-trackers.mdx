@@ -40,12 +40,13 @@ The right side works in the same way. With this table a program that wants ARKit
 
 ## VRCFaceTracking
 
-The 88 shapes have the same names and the same order. Only two things are different:
+The 88 shapes have the same names and the same order, give them as they are. The eyes need a small calculation:
 
 | VRCFaceTracking | Here |
 |---|---|
 | `Openness` of an eye | `EyeClosed` = 1 - `Openness` |
 | `PupilDiameter_MM` | `PupilDiameter` = `PupilDiameter_MM` / 10 |
+| `Gaze` of an eye, x and y | `EyeRotation` = [`gaze_to_quaternion(x, y)`](/guides/eyes-and-head/#the-look) |
 
 Which shapes does a module of VRCFaceTracking give? There is a [table of all modules](https://ue-example.jeka8833.pp.ua/#modules).
 

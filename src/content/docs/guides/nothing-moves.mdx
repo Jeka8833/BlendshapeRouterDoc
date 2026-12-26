@@ -15,13 +15,13 @@ Go through these steps from the top. Each one tells where the problem is.
 
 2. **Is there a connection?** Ask `connections()`.
    - The list is empty: the program was not found. Is it running? Is OSC on? Look at [its page](/programs/overview/).
-   - The state is `Preparing`: the avatar is not known yet. Wait a moment or change the avatar.
+   - The state is `Preparing`: the avatar is not known yet, or [your function for the settings](/guides/avatars/) has not answered. Wait a moment or change the avatar.
 
-3. **Does the avatar have a face?** Ask `outputs(connection)`. An empty list means that this avatar has no face tracking. Try another one.
+3. **Does the avatar have a face?** Ask `outputs(connection)`. An empty list means that this avatar has no face tracking, if the state is not `Preparing`. Try another one.
 
-4. **Do your frames arrive?** In `diagnostics(connection)` the number `frames` must grow. If not, look whether `submit` gives an error. The number `packets` counts what is sent.
+4. **Do your frames arrive?** In `diagnostics(connection)` the number `frames` must grow. If not, look whether `submit` gives an error. The number `packets` counts what is sent. If it grows, your side works: look at the receiver.
 
-5. **Move one value without your tracker.** This opens and closes the mouth by itself:
+5. **Move one value without your tracker.** This opens and closes the mouth by itself. The avatar must have this output. If you get the error `NotFound`, take one from the list of step 3:
 
    <Tabs syncKey="language">
    <TabItem label="Rust">
@@ -64,6 +64,7 @@ Go through these steps from the top. Each one tells where the problem is.
 |---|---|
 | The wrong eye closes | [Left is your own left](/guides/input/#left-is-your-own-left) |
 | Eyes are closed when they should be open | [Eyelids](/guides/eyes-and-head/#eyelids): 1 is closed |
+| In VRChat the eyes stare and never blink | [No data for the eyes](/guides/eyes-and-head/#no-data-for-the-eyes) is not the same as 0 |
 | The head turns to the wrong side | [The head](/guides/eyes-and-head/#the-head) |
 | The face trembles | [Filters](/guides/filters/) |
 | The mouth never closes | [Calibration](/guides/filters/#calibration-use-the-whole-range) |
@@ -72,4 +73,4 @@ Go through these steps from the top. Each one tells where the problem is.
 
 ## The journal
 
-For details there is `poll_log`. In Rust the library writes to the usual crate `log`.
+For details there is `poll_log`. At the start it has only errors and warnings, `set_log_level` shows more. In Rust the library writes to the usual crate `log`.

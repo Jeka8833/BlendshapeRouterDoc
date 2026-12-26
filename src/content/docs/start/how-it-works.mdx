@@ -22,7 +22,7 @@ Every number is one movement, a **shape**. 0 means that nothing happens, 1 is th
 	]}
 />
 
-The library knows 88 shapes of the standard [Unified Expressions](https://docs.vrcft.io/docs/tutorial-avatars/tutorial-avatars-extras/unified-blendshapes), and also the eyelids, the look, the pupils and the head. You give the ones that you have. The others stay 0. [Look at all shapes](/reference/shapes/).
+The library knows the 88 shapes of the standard [Unified Expressions](https://docs.vrcft.io/docs/tutorial-avatars/tutorial-avatars-extras/unified-blendshapes), and also the eyelids, the look, the pupils and the head. You give the ones that you have. The others stay 0. [Look at all shapes](/reference/shapes/).
 
 ## The way of a frame
 
@@ -36,7 +36,7 @@ The library knows 88 shapes of the standard [Unified Expressions](https://docs.v
 2. **[Filters](/guides/filters/)** take away trembling and correct the range. Nothing is filtered until you ask for it.
 3. **The closest face**: see below.
 4. **Its own numbers**: names, units and directions as the program wants them.
-5. **The network**: only what has changed is sent, and lost messages are repeated.
+5. **The network**: VRChat gets only what has changed, Unreal Engine gets every frame. Messages can get lost on the way, and nobody tells the library which ones. So it sends the values several times.
 
 ## The closest face
 
@@ -57,10 +57,10 @@ The library has a 3D model of a head inside. It knows how each shape moves the s
 
 ## What the library does by itself
 
-- It finds games on this computer and notices when they end.
+- It finds VRChat and ChilloutVR on this computer and notices when they end.
 - It asks VRChat which parameters the avatar has, again after every change of the avatar.
 - It sends to several programs at the same time.
-- It repeats values, because messages can get lost on the way.
+- It repeats values, so a lost message does not matter.
 
 ## What stays your work
 

@@ -26,7 +26,7 @@ No tracker is perfect. Its values tremble, the mouth never closes completely, a 
 router.set_chain(Parameter::unified_expressions(), Chain::new().number(NoiseFilter::new(0.02)?))?;
 
 // Two steps, only for the jaw
-let jaw = Chain::new().number(Calibration::new(0.0, 0.1, 0.6)?).number(NoiseFilter::new(0.02)?);
+let jaw = Chain::new().number(Calibration::new(0.0, 0.1, 0.6)?).number(NoiseFilter::new(0.04)?);
 router.set_chain(&[Parameter::JawOpen], jaw)?;
 ```
 
@@ -38,7 +38,7 @@ router.set_chain(&[Parameter::JawOpen], jaw)?;
 router.SetChain(BlendshapeRouterLibrary.UnifiedExpressions(), [Step.NoiseFilter(0.02)]);
 
 // Two steps, only for the jaw
-router.SetChain([Parameter.JawOpen], [Step.Calibration(0.0, 0.1, 0.6), Step.NoiseFilter(0.02)]);
+router.SetChain([Parameter.JawOpen], [Step.Calibration(0.0, 0.1, 0.6), Step.NoiseFilter(0.04)]);
 ```
 
 </TabItem>
@@ -50,7 +50,7 @@ router.setChain(BlendshapeRouter.unifiedExpressions(), Collections.singletonList
 
 // Two steps, only for the jaw
 router.setChain(Collections.singletonList(Parameter.JAW_OPEN),
-        Arrays.asList(Step.calibration(0.0, 0.1, 0.6), Step.noiseFilter(0.02)));
+        Arrays.asList(Step.calibration(0.0, 0.1, 0.6), Step.noiseFilter(0.04)));
 ```
 
 </TabItem>
@@ -61,7 +61,7 @@ router.setChain(Collections.singletonList(Parameter.JAW_OPEN),
 router.set_chain(unified_expressions(), [Step.noise_filter(0.02)])
 
 # Two steps, only for the jaw
-router.set_chain([Parameter.JAW_OPEN], [Step.calibration(0.0, 0.1, 0.6), Step.noise_filter(0.02)])
+router.set_chain([Parameter.JAW_OPEN], [Step.calibration(0.0, 0.1, 0.6), Step.noise_filter(0.04)])
 ```
 
 </TabItem>
@@ -169,8 +169,9 @@ Straight lines through your own points. This one ignores small values and makes 
 
 ## The order matters
 
-- First calibration, then a filter: the usual order.
+- First calibration, then a filter: the usual order. A calibration can make the trembling larger too. In the code above 0.1 to 0.6 becomes 0 to 1, that is twice as much, so the threshold is 0.04 and not 0.02.
 - A kind of step can be used several times.
+- At the end the result is cut to the range of the parameter, for shapes 0 to 1.
 - Every parameter has its own memory, also when you give one chain to many.
 
 In Rust you can write [your own step](/extend/own-filter/).

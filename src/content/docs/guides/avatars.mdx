@@ -8,11 +8,13 @@ sidebar:
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Flow from '~/components/Flow.astro';
 
-Every avatar is different. One has an ugly frown, another one trembles. So the settings belong to the **avatar**, and with a new avatar they start again.
+Every avatar is different. One has an ugly frown, another one an ugly smile. But the settings belong to the **connection**: without your help the next avatar gets the ones of the last avatar.
+
+The library can ask you after every change of the avatar:
 
 <Flow
 	main={1}
-	steps={['The avatar changes', 'The library asks you: which settings?', 'The face moves with these settings']}
+	steps={['The avatar changes', 'The library asks your function: which settings?', 'The face moves with these settings']}
 />
 
 Your answer is a function. It gets the ID of the avatar and returns the settings:
@@ -76,13 +78,15 @@ router.set_avatar_configurator(callback(my_avatars))
 </TabItem>
 </Tabs>
 
-The request also has a list of all outputs that this avatar can take. The same rule as for every question of the library: answer within 2 seconds.
+- The answer replaces all settings of the connection, also what you have changed with `configure`.
+- The request also has a list of all outputs that this avatar can take.
+- Answer within 2 seconds. Until then the new avatar gets no face. If your function is too late or fails, the avatar gets the default settings, and you get the event `Failed`.
 
 ## Save them
 
 The library saves nothing. The usual way in a program with a window:
 
-1. The user changes something: call `configure` with the new settings, and save them in your file under the ID of the avatar.
+1. The user changes something: call `configure` with the new settings, and save them in your file under the ID of the avatar. The ID is in the event `AvatarChanged` and in `connections()`.
 2. The avatar comes back: your function finds them in the file and returns them.
 
 ## Settings do not change, they give new ones
@@ -93,28 +97,28 @@ The library saves nothing. The usual way in a program with a window:
 <TabItem label="Rust">
 
 ```rust
-let config = ConnectionConfig::new().with_mode(SolverMode::Exact).with_smoothing(1.2, 2.0);
+let config = ConnectionConfig::new().with_mode(SolverMode::Smooth).with_smoothing(1.2, 2.0)?;
 ```
 
 </TabItem>
 <TabItem label="C#">
 
 ```csharp
-ConnectionConfig config = ConnectionConfig.Defaults().WithMode(SolverMode.Exact).WithSmoothing(1.2, 2.0);
+ConnectionConfig config = ConnectionConfig.Defaults().WithMode(SolverMode.Smooth).WithSmoothing(1.2, 2.0);
 ```
 
 </TabItem>
 <TabItem label="Java">
 
 ```java
-ConnectionConfig config = ConnectionConfig.defaults().withMode(SolverMode.EXACT).withSmoothing(1.2, 2.0);
+ConnectionConfig config = ConnectionConfig.defaults().withMode(SolverMode.SMOOTH).withSmoothing(1.2, 2.0);
 ```
 
 </TabItem>
 <TabItem label="Python">
 
 ```python
-config = ConnectionConfig.defaults().with_mode(SolverMode.EXACT).with_smoothing(1.2, 2.0)
+config = ConnectionConfig.defaults().with_mode(SolverMode.SMOOTH).with_smoothing(1.2, 2.0)
 ```
 
 </TabItem>

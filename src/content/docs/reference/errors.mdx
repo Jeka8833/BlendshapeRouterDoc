@@ -60,16 +60,16 @@ Compare the **code** in your program, not the text. Texts can change.
 
 | Code | Usual reason |
 |---|---|
-| `InvalidArgument` | A frame with too many or too few numbers, `NaN`, a value out of range, a wrong address |
-| `InvalidTime` | The frame is older than the last one, or the time comes from another clock. Use `now_ns()` |
-| `NotFound` | There is no such source, connection or output |
-| `Unsupported` | This does not fit, for example a filter for numbers on a rotation |
-| `AddressInUse` | The face already uses this address of VRChat |
-| `AddressMismatch` | Wrong type, or the address cannot be written |
+| `InvalidArgument` | A frame with too many or too few numbers, `NaN`, a rotation of four zeros, a setting out of range, an address that is not a number and a port. A shape above 1 is no error, it is cut to 1 |
+| `InvalidTime` | The frame is older than the last one, [also of another source](/guides/input/#several-devices). Or the parameter was already given for this moment. Or the time comes from another clock, use `now_ns()` |
+| `NotFound` | There is no such source or connection, or this program or avatar has no such output |
+| `Unsupported` | This does not fit, for example a filter for numbers on a rotation, or a test while the avatar is not known yet |
+| `AddressInUse` | The face already uses this address of VRChat. [Switch the output off](/guides/missing-shapes/#switch-a-shape-off) first |
+| `AddressMismatch` | The game does not have this address, it has another type, or it cannot be written |
 | `QueueFull` | Too many OSC messages at once |
 | `Network` | For example, another program already uses the port |
-| `Callback` | Your own function gave an error |
-| `Closed` | You called something after `shutdown` |
+| `Callback` | Your own function gave an error or needed longer than 2 seconds |
+| `Closed` | You called something after `shutdown`. Only `poll_events` still works |
 | `Internal` | A mistake in the library. Please [report it](https://github.com/Jeka8833/BlendshapeRouter/issues) |
 
 New versions can bring new codes.

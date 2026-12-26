@@ -31,25 +31,26 @@ Head = { number = 10003, formula = ["angle(HeadRotation, YXZ, Y)", "angle(HeadRo
 | `name` | The name in the protocol. Without it the name in the enum |
 | `formula` | One formula, or a list if the output sends several numbers |
 | `range` | The smallest and the largest value. Without it 0 to 1. The build checks it |
+| `binary` | Only for VRChat: another formula for the form that sends a number as several bools |
 
 ## What a formula can use
 
 - Numbers, `pi`, `+`, `-`, `*`, `/` and brackets
-- `min(a, b)`, `max(a, b)`, `pow(base, exponent)`
-- `select(a > b, x, y)`: `x` if it is true, otherwise `y`
-- Your helpers from the same file
+- `min(a, b, ...)`, `max(a, b, ...)`, `pow(base, exponent)`
+- `select(a > b, x, y)`: `x` if it is true, otherwise `y`. Also with `>=`, `<` and `<=`. A comparison alone gives 1 or 0
+- Your helpers from the same file, but not other outputs
 - These names:
 
 | Name | Range | Meaning |
 |---|---|---|
 | [All shapes](/reference/shapes/), `EyeClosedLeft`, `EyeClosedRight` | 0 to 1 | |
 | `GazeLeftX`, `GazeLeftY`, `GazeRightX`, `GazeRightY` | -1 to 1 | The look. + is right and up, 1 is 30 degrees |
-| `HeadYaw`, `HeadPitch`, `HeadRoll` | -1 to 1 | Angles of the head |
+| `HeadYaw`, `HeadPitch`, `HeadRoll` | -1 to 1 | Angles of the head, 1 is 90 degrees. + is a turn to the own right, down, and a tilt to the own left |
 | `HeadPositionX`, `HeadPositionY`, `HeadPositionZ` | -1 to 1 | |
 | `PupilDiameterLeft`, `PupilDiameterRight` | 0 to 1 | Centimetres, 0 is "no data" |
-| `PupilDilation` | 0 to 1 | Between the smallest and the largest pupil that was seen |
+| `PupilDilation` | 0 to 1 | Between the smallest and the largest pupil that was seen. 0.5 at the start |
 | `angle(rotation, order, axis)` | radians | An Euler angle of `HeadRotation`, `EyeRotationLeft` or `EyeRotationRight`. The order as in SciPy: `YXZ` turns with the head, `zxy` around fixed axes |
 
 ## Which outputs can replace others?
 
-Only simple ones take part in the [search for the closest face](/guides/missing-shapes/): sums and differences of shapes, also with factors. An output with `max`, `min`, `pow` or `select`, and everything about the look and the head, is calculated only by its formula.
+Only simple ones take part in the [search for the closest face](/guides/missing-shapes/): sums and differences of shapes, also with factors. An output with `max`, `min`, `pow` or `select`, an output of several numbers, and everything about the look, the head and the pupils is calculated only by its formula.

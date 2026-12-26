@@ -21,8 +21,9 @@ The library is the same in all languages. Only the names follow the habits of ea
 
 - Every protocol has its own enum of outputs: `VrchatOutput`, `LivelinkOutput` and so on.
 - Times are `Timestamp` and `Duration`.
+- `with_smoothing` gives a `Result`, because it checks the numbers. `with_frame_rate` takes a pair: `(60, 1)`.
 - The journal goes to the crate `log`.
-- Dropping the last `Router` stops everything, as `shutdown` does.
+- Dropping the `Router` stops everything, as `shutdown` does.
 - Only here you can write [your own filter](/extend/own-filter/) and [your own protocol](/extend/own-protocol/).
 
 ## C#
@@ -34,7 +35,7 @@ The library is the same in all languages. Only the names follow the habits of ea
 
 ## Java
 
-- Works from Java 8 on. Not on Android.
+- Works from Java 8 on. Not on Android and not with an ARM64 Java on Windows.
 - Call `close()` at the end, when no other thread uses the object.
 - Numbers of connections are `long`, numbers of sources are `int`.
 - Give every exception in your own functions a text. Without one the event says only `NullPointerException`.
@@ -43,4 +44,5 @@ The library is the same in all languages. Only the names follow the habits of ea
 
 - Write `callback(...)` around your functions: `router.set_connection_filter(callback(allow))`.
 - `osc_read` is asynchronous, use it with `await`.
-- A call holds the GIL only for some microseconds, so your other threads go on.
+- A call holds the GIL only for some microseconds, so your other threads go on. Only `shutdown` can hold it for up to one second.
+- Not with an ARM64 Python on Windows.

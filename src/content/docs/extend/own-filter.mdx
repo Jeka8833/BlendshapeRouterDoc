@@ -33,6 +33,7 @@ router.set_chain(&[Parameter::JawOpen, Parameter::JawLeft], Chain::new().number(
 
 - Every parameter gets its own copy of the step, so each one has its own memory.
 - `apply` runs inside of `submit`. It must be quick and must not wait.
-- `reset` is called when the data was cleared, and before a new chain starts.
+- `reset` is called when the data was cleared. After it the next value must pass unchanged. A new chain starts with new copies.
+- A result that is not a number is thrown away: the last good value stays, and all steps of this parameter are reset.
 - For rotations write a `Step<Quaternion>` and add it with `rotation` instead of `number`.
 - This filter gets slower with fewer frames per second. A better one looks at the time: `time.as_nanos()`.

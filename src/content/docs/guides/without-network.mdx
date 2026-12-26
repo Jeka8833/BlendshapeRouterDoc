@@ -73,5 +73,8 @@ for parameter, value in zip(calculator.parameters(), frame.values):
 
 - The values have the same order as `parameters()`. Read this list again after `set_avatar` and `configure`.
 - A bool is 0 or 1.
+- **No data for the eyes?** Then do not send `/tracking/eye/EyesClosedAmount` and `/tracking/eye/LeftRightPitchYaw`. The calculator always gives a number for them, and with it VRChat stops blinking and looking around by itself.
+- `/tracking/face/v1` is the face tracking of VRChat itself. Give it with the type `Blob`. You get 102 values for one message of 102 bytes: every byte is `value * 255`, rounded, and its place is `output` minus `VRC_NATIVE_FACE_EYE_LOOK_OUT_RIGHT`.
+- Nothing is calculated between your calls. If your frames stop, give the last one some more times, so that [smooth values](/guides/smooth-movement/) arrive.
 - Filters, disabled shapes and modes work as with a `Router`.
 - The small package [only for VRChat](/start/install/#smaller-packages) is enough.

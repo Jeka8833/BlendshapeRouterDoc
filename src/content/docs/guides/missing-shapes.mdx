@@ -121,7 +121,7 @@ router.configure(connection, config)
 | `Remove` | The movement disappears |
 
 :::tip
-A new avatar starts with new settings. To keep yours, give them [for every avatar](/guides/avatars/).
+The settings stay when the avatar changes, but the next avatar can have other shapes that look bad. So give [every avatar its own settings](/guides/avatars/).
 :::
 
 ## Only one half
@@ -136,7 +136,7 @@ Some parameters go in two directions. `v2/SmileFrownLeft` is a smile above 0 and
 	]}
 />
 
-One number cannot show both at once. If a smile and a frown would help to build your face, the library sends the one that brings the avatar nearer to you.
+One number cannot show both at once. If a smile and a frown would help to build your face, the library sends only one of them: the one that moves the face more. The side that your own face shows counts more.
 
 If only the frown looks bad, switch off the lower half. The smile stays:
 
@@ -179,7 +179,7 @@ router.configure(connection, config)
 </TabItem>
 </Tabs>
 
-`with_enabled` switches outputs on again.
+`with_enabled` switches outputs on again, always both halves. An output that goes only from 0 to 1 has no halves: switching off a half of it gives the error `Unsupported`.
 
 ## What cannot be replaced
 
@@ -188,5 +188,5 @@ Some movements are like no other. Nothing can imitate a closed eye or a wide ope
 The look, the head and the pupils are never replaced by shapes.
 
 :::note[Eyelids of VRChat]
-VRChat has one own value for both eyes, `EyesClosedAmount`. The library leaves it out while the avatar has a parameter for each eyelid. Otherwise you could not wink. `with_enabled` sends it anyway.
+VRChat has one own value for both eyes, `EyesClosedAmount`. The library leaves it out while the avatar has a parameter for each eyelid. Otherwise you could not wink. `with_enabled` sends it anyway. It is also left out while you give [no data for the eyes](/guides/eyes-and-head/#no-data-for-the-eyes).
 :::

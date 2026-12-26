@@ -25,7 +25,7 @@ Your tracker says how far the eye is **open**? Then give `1 - openness`.
 
 ## The look
 
-Two numbers from -1 to 1 are enough: `x` to the own right, `y` up. 1 is 30 degrees.
+Two numbers from -1 to 1 are enough: `x` to the own right, `y` up. 1 is 30 degrees. A number outside of this range is an error.
 
 <Faces
 	items={[
@@ -81,7 +81,13 @@ router.submit(eyes, one + one)
 </TabItem>
 </Tabs>
 
-A tracker that gives the look as eight shapes (`EyeLookUpLeft`, `EyeLookInRight` and so on) can give these instead. Give only one of the two ways.
+A tracker that gives the look as eight shapes (`EyeLookUpLeft`, `EyeLookInRight` and so on) can give these instead. Give only one of the two ways. If you give both, the rotation counts.
+
+## No data for the eyes
+
+Your tracker sees only the mouth? Then leave the eyes out of your source, do not give 0. 0 is data and means "the eye is open and looks straight".
+
+This is important for avatars that use the eye tracking of VRChat itself. Without data the library sends nothing for the eyes, and VRChat blinks and looks around by itself. If the eyes had data before and you call [`clear`](/guides/input/#a-device-is-lost), VRChat starts with that after 10 seconds.
 
 ## Pupils
 
@@ -103,6 +109,6 @@ A tracker that gives the look as eight shapes (`EyeLookUpLeft`, `EyeLookInRight`
 
 For a rotation by the angle `a` around one axis, this axis gets `sin(a / 2)` and `w` gets `cos(a / 2)`. Around X by 20 degrees: x = 0.17, y = 0, z = 0, w = 0.98.
 
-`HeadPositionX`, `HeadPositionY` and `HeadPositionZ` go from -1 to 1, in the same directions. For programs that want metres, 1 is half a metre.
+`HeadPositionX`, `HeadPositionY` and `HeadPositionZ` go from -1 to 1, in the same directions. For programs that want metres, such as Warudo, 1 is half a metre. Unreal Engine gets no position: Live Link Face has only the rotation.
 
-Turned to the wrong side? Change the sign in **your** numbers. The library then has the right direction for every program.
+Turned to the wrong side? Compare with the pictures and change the sign in **your** numbers. The library then has the right direction for every program.

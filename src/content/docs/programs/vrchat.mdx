@@ -9,7 +9,7 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. In VRChat open the round menu, **Options**, **OSC**, and switch it on.
+1. In VRChat open the round menu, **Options**, **OSC**, and switch on **Enabled**.
 
 2. Put on an avatar with face tracking.
 
@@ -52,14 +52,16 @@ The event `AvatarChanged` says that the library knows the avatar. From now on it
 
 ## Which avatars work
 
-- Avatars made for **VRCFaceTracking**, with parameters such as `v2/JawOpen` or `FT/v2/JawOpen`.
+- Avatars made for **VRCFaceTracking**, with parameters such as `v2/JawOpen`. Anything can stand in front: `FT/v2/JawOpen`. The old names without `v2` work too.
 - Avatars that use the **eye and face tracking of VRChat itself**. For them look into the settings of the game, **Tracking & IK**: the switches "Disable Eye Look Tracking", "Disable Eye Lid Tracking" and "Disable Face Tracking" must be off.
 
-The library finds out by itself what an avatar has. `outputs(connection)` shows it. An empty list means that this avatar has no face tracking.
+The library finds out by itself what an avatar has. `outputs(connection)` shows it. An empty list after `AvatarChanged` means that this avatar has no face tracking.
 
 ## Good to know
 
 - **Close VRCFaceTracking** and other programs that send a face. With two of them the face jumps.
 - **On the same computer.** VRChat on Windows tells about its avatar only to programs on its own computer.
+- **Your tracker does not see the eyes?** Do not give 0 for them. Then an avatar with the eye tracking of VRChat [blinks and looks around by itself](/guides/eyes-and-head/#no-data-for-the-eyes).
+- **The head**: `v2/Head/Yaw`, `v2/Head/Pitch` and `v2/Head/Roll` are 1 at 90 degrees. `v2/Head/PosX`, `PosY` and `PosZ` are 1 at half a metre.
 - **The game can start later or again.** The library finds it every time. A new start is a new connection with a new number.
 - [Hats and other switches of the avatar](/guides/vrchat-parameters/) work over the same connection.

@@ -55,7 +55,7 @@ router.submit(tracker, [0.0] * 88)
 </TabItem>
 </Tabs>
 
-What you do not give stays 0. Your tracker speaks another language, for example ARKit? See [From other trackers](/guides/other-trackers/).
+What you do not give stays 0, and a rotation stays straight. Your tracker speaks another language, for example ARKit? See [From other trackers](/guides/other-trackers/).
 
 ## Left is your own left
 
@@ -113,11 +113,17 @@ router.submit_at(face, taken, [0.5, 1.0, 1.0])
 </TabItem>
 </Tabs>
 
-This clock only counts forward. It has nothing to do with the clock on the wall, so nothing happens when somebody changes the time of the computer. A frame must not be older than the one before it.
+This clock only counts forward. It has nothing to do with the clock on the wall, so nothing happens when somebody changes the time of the computer.
+
+:::caution
+The time must not go back from call to call, for **all sources together**. Otherwise you get the error `InvalidTime`, and the frame is lost. Also a parameter can be given only once for one moment.
+:::
 
 ## Several devices
 
 Add a source for each device. They can have different speeds.
+
+Does one device need longer than the other, for example a camera next to a headset? Then its pictures are older, and `submit_at` would go back in time. Use `submit` for all of them: it takes the time of the call and never goes back.
 
 <Tabs syncKey="language">
 <TabItem label="Rust">
@@ -193,5 +199,5 @@ router.clear([Parameter.TONGUE_OUT])  # or router.clear_all()
 
 - **Do not smooth the values yourself.** Use the [filters](/guides/filters/).
 - **Do not repeat a frame** to be safe. The library repeats what can get lost.
-- **Give numbers from 0 to 1.** `NaN` is an error.
-- **A frame has all numbers of its source.** If one is missing, the whole frame is refused and you get an error.
+- **Give shapes from 0 to 1.** A number outside is cut to this range. `NaN` is an error.
+- **A frame has all numbers of its source.** A shape takes one place, a [rotation](/guides/eyes-and-head/) takes four. If one is missing, the whole frame is refused and you get an error.

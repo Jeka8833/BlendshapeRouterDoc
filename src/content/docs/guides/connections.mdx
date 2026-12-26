@@ -12,9 +12,10 @@ A **connection** is one program that gets the face. There are two ways to make o
 
 | | Discover | Connect |
 |---|---|---|
-| You give | Nothing | The address, for example `127.0.0.1:11111` |
+| You give | Nothing | The address, for example `127.0.0.1:11111`. No names such as `localhost` |
 | The program starts later | It is found then | You connect anyway, it hears you as soon as it runs |
-| Works for | VRChat, ChilloutVR, iFacialMocap, MeowFace, FoxyFace | All programs. Unreal Engine and Project Babble need it |
+| Works for | VRChat, ChilloutVR, MeowFace, FoxyFace. iFacialMocap only [on another computer](/programs/warudo/#on-another-computer) | All programs. Unreal Engine and Project Babble need it |
+| Ends with | `stop_discovery`. Open connections stay | `disconnect` |
 
 [Which one for which program](/programs/overview/)
 
@@ -25,7 +26,7 @@ A **connection** is one program that gets the face. There are two ways to make o
 	main={4}
 />
 
-The question "May we connect?" goes to your **connection filter**. Without one the library connects only to programs on this computer.
+The question "May we connect?" goes to your **connection filter**. Without one the library connects only to programs on this computer. It is asked only about programs that were **found**: an address that you give yourself needs no permission.
 
 ## Allow another computer
 
@@ -77,10 +78,10 @@ router.set_connection_filter(callback(my_computers))
 </TabItem>
 </Tabs>
 
-The firewall of the other computer must let the messages through.
+The firewall of the other computer must let the messages through, and the firewall of your computer the call with which the other program announces itself.
 
 :::caution
-The library calls your function from its own thread and waits at most 2 seconds. Do not touch windows and buttons in it directly.
+The library calls your function from its own thread and waits at most 2 seconds. A later answer counts as "no". Do not touch windows and buttons in it directly.
 :::
 
 ## What happens?
@@ -135,12 +136,12 @@ for event in router.poll_events(100):
 
 | Event | Meaning |
 |---|---|
-| `Connected` | A program was found and allowed |
-| `AvatarChanged` | The avatar is known, its face moves from now on |
-| `Disconnected` | The game has ended |
+| `Connected` | A connection is open: a program was found and allowed, or you gave its address |
+| `AvatarChanged` | Only games: the avatar is known. Its face moves from now on, or as soon as [your function for the settings](/guides/avatars/) has answered |
+| `Disconnected` | The game has ended, or you called `disconnect`. Other programs do not tell when they end: their connection stays and works again when they are back |
 | `Denied` | Your filter said no, or the program is on another computer and there is no filter |
-| `Failed` | Something went wrong, the text says what |
-| `EventsLost` | You did not ask for a long time and old events are gone |
+| `Failed` | Something went wrong, the text says what. Told once, not for every message |
+| `EventsLost` | You did not ask for a long time and old events are gone. The newest 1024 are kept |
 
 :::tip
 New versions can bring new events. Ignore the ones that you do not know.
@@ -193,4 +194,4 @@ for program in router.connections():
 </TabItem>
 </Tabs>
 
-`disconnect(connection)` ends one connection. The program keeps the last face that it got.
+`disconnect(connection)` ends one connection. The program keeps the last face that it got. The discovery does not open it again while the program runs. To connect again, call `discover_...` or `connect_...` once more.

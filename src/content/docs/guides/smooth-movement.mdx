@@ -21,7 +21,7 @@ The library lets a value run instead of jump:
 	]}
 	x="Seconds"
 	y="Value that the avatar gets"
-	alt="With Exact the value jumps from 0 to 0.85 in some frames, with Smooth it goes there in a quarter of a second"
+	alt="With Exact the value jumps from 0 to almost 0.9 within some frames, with Smooth it goes there in a third of a second"
 	caption={`${smoothing.output} of an avatar with ${smoothing.outputs} shapes, while the face slowly changes from one expression to another. Calculated by the library.`}
 />
 
@@ -69,10 +69,10 @@ router.configure(connection, router.config(connection).with_mode(SolverMode.EXAC
 
 ## Fine tuning
 
-You will rarely need it. `with_smoothing(gain, drift)` has two numbers:
+You will rarely need it. `with_smoothing(gain, drift)` has two numbers, only for the mode `Smooth`:
 
-- **`gain`**, 1.5 by default: how many times faster than your face a value may move. From 1.0 to 1.5 is good. Below 1 a blink comes too late.
-- **`drift`**, 2 by default: additional speed per second, so that values arrive when your face stops. From 5 the jumps come back.
+- **`gain`**, 1.5 by default: how many times faster than your quickest shape a value may move. From 1.0 to 1.5 is good. Below 1 a blink comes too late.
+- **`drift`**, 2 by default: additional speed per second, so that values arrive when your face stops. It must be above 0. A larger number is quicker, but the jumps come back: with 5 the value in the chart needs less than half of the time, with 10 it is as quick as with `Exact`.
 
 :::tip
 This removes jumps that the **search** makes. If your **tracker** trembles, you need [filters](/guides/filters/).

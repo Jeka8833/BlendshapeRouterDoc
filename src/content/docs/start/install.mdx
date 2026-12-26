@@ -7,44 +7,47 @@ sidebar:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-:::caution[Not released yet]
-Version 0.1.0 is being prepared. The steps on this page will work after the first release.
-:::
+The newest version is **0.1.1**. The packages for C#, Java and Python have everything inside, also the native libraries.
 
 <Tabs syncKey="language">
 <TabItem label="Rust">
 
-Rust 1.100 or newer. In `Cargo.toml`:
+Rust 1.100 or newer:
 
-```toml
-[dependencies]
-blendshape-router-core = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }
-# VRChat and ChilloutVR
-blendshape-router-vrcft = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }
-# All other programs
-blendshape-router-general = { git = "https://github.com/Jeka8833/BlendshapeRouter", tag = "v0.1.0" }
+```sh
+cargo add blendshape-router-core blendshape-router-vrcft blendshape-router-general
 ```
 
-Leave out the crate that you do not need.
+`blendshape-router-core` is always needed. `blendshape-router-vrcft` is for VRChat and ChilloutVR, `blendshape-router-general` for all other programs. Leave out the one that you do not need.
 
 </TabItem>
 <TabItem label="C#">
 
-.NET 10. Download `BlendshapeRouter.0.1.0.nupkg` from the [releases](https://github.com/Jeka8833/BlendshapeRouter/releases) into a folder `packages` next to your project, then:
+.NET 10:
 
 ```sh
-dotnet add package BlendshapeRouter --source ./packages
+dotnet add package BlendshapeRouter
 ```
 
 </TabItem>
 <TabItem label="Java">
 
-Java 8 or newer. Download `blendshape-router-0.1.0.jar` from the [releases](https://github.com/Jeka8833/BlendshapeRouter/releases). Everything is inside, also the native libraries. For Gradle:
+Java 8 or newer. The library is in Maven Central. For Gradle:
 
 ```kotlin
 dependencies {
-    implementation(files("libs/blendshape-router-0.1.0.jar"))
+    implementation("io.github.jeka8833:blendshape-router:0.1.1")
 }
+```
+
+For Maven:
+
+```xml
+<dependency>
+    <groupId>io.github.jeka8833</groupId>
+    <artifactId>blendshape-router</artifactId>
+    <version>0.1.1</version>
+</dependency>
 ```
 
 </TabItem>
@@ -56,6 +59,8 @@ Python 3.11 or newer:
 pip install blendshape-router
 ```
 
+In your code the name has an underscore: `import blendshape_router`.
+
 </TabItem>
 </Tabs>
 
@@ -63,27 +68,32 @@ pip install blendshape-router
 
 The full package has everything. If you need only one half, take a small one. The code stays the same.
 
-| You need | C# | Java, Python | Rust |
+| You need | C# | Java, Python | Rust, together with `blendshape-router-core` |
 |---|---|---|---|
-| Everything | `BlendshapeRouter` | `blendshape-router` | both crates |
+| Everything | `BlendshapeRouter` | `blendshape-router` | both crates below |
 | Only VRChat and ChilloutVR | `BlendshapeRouter.Vrcft` | `blendshape-router-vrcft` | `blendshape-router-vrcft` |
 | Only the other programs | `BlendshapeRouter.General` | `blendshape-router-general` | `blendshape-router-general` |
 
-Take exactly **one** package. For both halves take the full one, not the two small ones together.
+In C#, Java and Python take exactly **one** package. For both halves take the full one, not the two small ones together.
 
 ## Where it runs
 
-| | Rust, C# | Java | Python |
-|---|---|---|---|
-| Windows x64 | yes | yes | yes |
-| Windows ARM64 | yes | no | no |
-| Linux x64 and ARM64 | yes | yes | not ready yet |
-| macOS | yes | yes | not ready yet |
+| | Rust | C# | Java | Python |
+|---|---|---|---|---|
+| Windows x64 | yes | yes | yes | yes |
+| Windows ARM64 | yes | yes | no | no |
+| Linux x64 and ARM64 | yes | yes | yes | yes |
+| macOS, Intel and Apple silicon | yes | yes | yes | yes |
+| 32-bit Windows and Linux (x86) | yes | no | no | no |
 
-There is no version for 32-bit systems and for Android. Linux needs glibc 2.28 or newer.
+- **Linux** needs glibc 2.28 or newer. So Alpine does not work.
+- **macOS** 10.15 or newer on Intel, 11 or newer on Apple silicon. Your version of .NET, Java or Python can need a newer one.
+- **Java or Python on Windows ARM64**: install the x64 version of Java or Python. Windows 11 then emulates the whole program. This should work, but nobody has tried it.
+- **Android, iOS and 32-bit ARM**: only Rust, and only compiled, not tried.
+- There is no version for the browser (WebAssembly).
 
 :::note
-Until now the library was run on Windows x64 and Linux x64. Nobody has tried it on macOS and on ARM64 yet.
+Before a release the packages are tested on Windows, Linux and macOS, but with a stand-in for the game. [What was tried with the real programs](/programs/overview/)
 :::
 
 ## Next

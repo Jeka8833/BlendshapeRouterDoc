@@ -17,7 +17,7 @@ The method is `with_` and the name of the setting, without `_ms` at the end. Tim
 |---|---|---|
 | `mode` | `Smooth` | [How the face is searched](/guides/smooth-movement/#three-modes) |
 | `gain` | 1.5 | [How quickly a value may move](/guides/smooth-movement/#fine-tuning) |
-| `drift` | 2.0 | Additional speed per second |
+| `drift` | 2.0 | Additional speed per second, above 0 |
 | `disabled` | nothing | [Outputs that are switched off](/guides/missing-shapes/#switch-a-shape-off) |
 | `enabled` | nothing | Outputs that are sent although the library would leave them out |
 
@@ -25,14 +25,14 @@ Change them with `with_mode`, `with_smoothing(gain, drift)`, `with_disabled(outp
 
 ## For a program
 
-Each has also a `config`: the first settings of every new connection. `refresh_ms` says how often the values are sent again when nothing changes.
+Each has also a `config`: the first settings of every new connection. `refresh_ms` says how often the values are sent again when nothing changes. `discovery_port` is the port where the library waits for programs that announce themselves.
 
 ### VRChat and ChilloutVR: `VrchatOptions`
 
 | Setting | Default | Meaning |
 |---|---|---|
 | `avatar_poll_ms` | 500 | How often the library looks whether the avatar has changed |
-| `refresh_ms` | 1000 | |
+| `refresh_ms` | 1000 | In this time every value is sent again once |
 
 ### iFacialMocap: `IfacialmocapOptions`
 
@@ -47,7 +47,7 @@ Each has also a `config`: the first settings of every new connection. `refresh_m
 | Setting | Default | Meaning |
 |---|---|---|
 | `subject` | `BlendshapeRouterInterface` | The name in Unreal Engine |
-| `device_id` | random | |
+| `device_id` | random | The ID of the iPhone that the library plays. Together with `subject` at most 1016 bytes |
 | `frame_rate_numerator`, `frame_rate_denominator` | 60, 1 | The frame rate for the timecode. Set both with `with_frame_rate(60, 1)` |
 | `refresh_ms` | 250 | |
 
@@ -70,5 +70,5 @@ Each has also a `config`: the first settings of every new connection. `refresh_m
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `version` | `Both` | Which messages are sent. A module takes the ones that it knows |
+| `version` | `Both` | Which messages are sent. A module takes the ones that it knows. `V1` has only the eyes, `V2` has the mouth and the eyes |
 | `refresh_ms` | 1000 | |

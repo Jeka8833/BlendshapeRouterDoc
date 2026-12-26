@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Names as in Python, [other languages](/reference/languages/). You can call everything from any thread. Only `shutdown` can wait, at most one second.
+Names as in Python, [other languages](/reference/languages/). You can call everything from any thread and from your own functions that the library calls. Only `shutdown` can wait, at most one second.
 
 ## The face
 
@@ -23,20 +23,21 @@ Names as in Python, [other languages](/reference/languages/). You can call every
 | Method | What it does |
 |---|---|
 | `discover_vrchat`, `discover_ifacialmocap`, `discover_meowface`, `discover_foxyface` | Looks for programs until `stop_discovery(protocol)` |
-| `connect_vrchat`, `connect_ifacialmocap`, `connect_meowface`, `connect_foxyface`, `connect_livelink`, `connect_babble` | Connects to an address. Returns the number of the connection |
-| `set_connection_filter(filter)` | [May we connect?](/guides/connections/#allow-another-computer) |
+| `connect_ifacialmocap`, `connect_meowface`, `connect_foxyface`, `connect_livelink`, `connect_babble` | Connects to an address. Returns the number of the connection |
+| `connect_vrchat(osc, oscquery, options)` | The same for a game, with two addresses. Without the second one the avatar stays unknown and gets no face |
+| `set_connection_filter(filter)`, `clear_connection_filter()` | [May we connect?](/guides/connections/#allow-another-computer) Without a filter only to this computer |
 | `connections()` | All connections |
-| `disconnect(connection)` | Ends one. A program that was found is not opened again while it runs |
+| `disconnect(connection)` | Ends one. The discovery does not open it again while the program runs. Only `connect_...` or a new `discover_...` does |
 
 ## One connection
 
 | Method | What it does |
 |---|---|
 | `config(connection)`, `configure(connection, config)` | Reads and changes the settings |
-| `set_avatar_configurator(configurator)` | [Settings for every avatar](/guides/avatars/) |
-| `outputs(connection)` | What is sent now |
+| `set_avatar_configurator(configurator)`, `clear_avatar_configurator()` | [Settings for every avatar](/guides/avatars/). Without it a new avatar keeps the settings of the last one |
+| `outputs(connection)` | What is sent now. Empty while the avatar is not known |
 | `start_test(connection, output)`, `stop_test(connection)` | Moves one output by itself |
-| `diagnostics(connection)` | Counters: frames, packets, errors |
+| `diagnostics(connection)` | Counters: `frames`, `skipped_frames`, `packets`, `send_errors`, `solver_failures` |
 | `osc_nodes`, `osc_read`, `osc_write`, `osc_write_unchecked` | [Any address of VRChat](/guides/vrchat-parameters/) |
 
 ## News and the end
@@ -44,7 +45,7 @@ Names as in Python, [other languages](/reference/languages/). You can call every
 | Method | What it does |
 |---|---|
 | `poll_events(maximum)` | [What has happened](/guides/connections/#what-happens). The newest 1024 are kept |
-| `shutdown()` | Stops everything. Later calls give the error `Closed` |
+| `shutdown()` | Stops everything. Later calls give the error `Closed`, only `poll_events` still gives what is left |
 
 ## Without a Router
 
@@ -54,6 +55,6 @@ Names as in Python, [other languages](/reference/languages/). You can call every
 | `gaze_to_quaternion(x, y)` | [A look as a rotation](/guides/eyes-and-head/#the-look) |
 | `unified_expressions()` | The 88 shapes in the order of VRCFaceTracking |
 | `output_info(output)` | Name and range of an output, and which shapes move it |
-| `poll_log(maximum)`, `set_log_level(level)` | The journal of the library |
+| `poll_log(maximum)`, `set_log_level(level)` | The journal of the library. At the start only errors and warnings. Not in Rust: there it goes to the crate `log` |
 | `version()` | The version |
 | `VrchatCalculator` | [Only the numbers, without network](/guides/without-network/) |

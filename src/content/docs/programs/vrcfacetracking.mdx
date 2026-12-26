@@ -13,11 +13,11 @@ Take one of these modules. Install it in VRCFaceTracking first.
 
 | Module | What it takes | How it is found |
 |---|---|---|
-| [FoxyFace](https://github.com/Jeka8833/FoxyFace) | all 88 shapes, the eyes and the head | by itself |
-| [MeowFace](https://github.com/Jeka8833/MeowFaceVRCFTInterface) | fewer shapes, made for an app on a phone | by itself |
-| Project Babble | the mouth, new versions also the eyes | you give the address |
+| [FoxyFace](https://foxyface.jeka8833.pp.ua/docs/FoxyFaceVRCFTInterface/install-update-uninstall/install/Install-Module-from-Module-Registry/), in the list of modules `FoxyFaceVRCFTInterface` | all 88 shapes, the eyes and the head | by itself |
+| [MeowFace](https://github.com/Jeka8833/MeowFaceVRCFTInterface) | fewer shapes, the eyes and the head. Made for an app on a phone | by itself |
+| Project Babble | the mouth, new versions also the eyes. No head | you give the address |
 
-**FoxyFace is the best choice** if you are free to choose.
+**FoxyFace is the best choice** if you are free to choose. You need only the module, not the app FoxyFace.
 
 <Tabs syncKey="language">
 <TabItem label="Rust">
@@ -67,6 +67,7 @@ router.connect_babble("127.0.0.1:8888", BabbleOptions.defaults())
 </Tabs>
 
 - It does not matter what starts first. After a restart of VRCFaceTracking the face goes on.
+- The default settings of Project Babble send the messages of its old and its new version. A module takes the ones that it knows.
 - Do not send to VRChat and to VRCFaceTracking at the same time: both would move the same avatar.
 
 :::note

@@ -9,7 +9,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 A hat, glasses, a glowing tail: avatars have more switches than a face. You can use them over the same connection.
 
-This puts a hat on and then asks the game whether it is there:
+This puts a hat on and then asks the game whether it is there. The avatar needs a parameter `Hat`, otherwise you get the error `AddressMismatch`:
 
 <Tabs syncKey="language">
 <TabItem label="Rust">
@@ -17,7 +17,7 @@ This puts a hat on and then asks the game whether it is there:
 ```rust
 let hat = "/avatar/parameters/Hat";
 osc_write(&router, connection, &[OscWrite { address: hat.into(), values: vec![OscValue::Bool(true)] }])?;
-// `osc_read` is an `async fn`, it works with every executor:
+// `osc_read` gives a future for any executor: write `.await` behind it in your async function
 let answer = osc_read(&router, connection, hat, Duration::from_secs(1));
 ```
 
@@ -66,7 +66,7 @@ asyncio.run(put_on_a_hat())
 </TabItem>
 </Tabs>
 
-- **Written does not mean done.** The game answers nothing. Read the value again if it is important.
-- **Which addresses are there?** `osc_nodes(connection)` lists all of them with their types.
+- **Written does not mean done.** The message is sent only once, because a repeat could press a button again. It can get lost, and the game answers nothing. Read the value again if it is important.
+- **Which addresses are there?** `osc_nodes(connection)` lists all of them with their types and last values. The values are some seconds old, `osc_read` asks for a new one.
 - **The face has priority.** An address that the face uses gives the error `AddressInUse`. [Switch the output off](/guides/missing-shapes/#switch-a-shape-off), then it is yours.
-- `osc_write` checks the address and the type. `osc_write_unchecked` sends whatever you give.
+- `osc_write` checks the address, the type and whether the address can be written. `osc_write_unchecked` checks none of this.
